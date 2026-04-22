@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inkspire - Blog by Inam ul Haq</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #6c63ff;
+            --secondary: #f50057;
+            --dark: #1a1a2e;
+            --light: #f8f9ff;
+            --gray: #6c757d;
+            --gradient: linear-gradient(135deg, #6c63ff, #f50057);
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--dark); overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* PAGES */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* NAVBAR */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 20px 0; transition: all 0.3s; background: transparent;
+        }
+        nav.scrolled {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 12px 0;
+        }
+        nav.solid {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 12px 0;
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 0 30px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900;
+            background: var(--gradient); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; text-decoration: none; cursor: pointer;
+        }
+        .nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
+        .nav-links a {
+            text-decoration: none; color: white; font-weight: 500;
+            font-size: 15px; transition: all 0.3s; position: relative; cursor: pointer;
+        }
+        nav.scrolled .nav-links a, nav.solid .nav-links a { color: var(--dark); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -3px; left: 0;
+            width: 0; height: 2px; background: var(--gradient); transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-btn {
+            background: var(--gradient) !important; color: white !important;
+            padding: 10px 25px; border-radius: 25px; -webkit-text-fill-color: white !important;
+        }
+        .nav-btn::after { display: none !important; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 25px; height: 3px; background: white; border-radius: 3px; transition: 0.3s; }
+        nav.scrolled .hamburger span, nav.solid .hamburger span { background: var(--dark); }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex; align-items: center; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(108,99,255,0.3), transparent);
+            top: -100px; right: -100px; border-radius: 50%;
+        }
+        .shape { position: absolute; border-radius: 50%; opacity: 0.1; animation: float 6s ease-in-out infinite; }
+        .shape-1 { width: 80px; height: 80px; background: #6c63ff; top: 20%; left: 10%; }
+        .shape-2 { width: 50px; height: 50px; background: #f50057; top: 60%; left: 80%; animation-delay: 2s; }
+        .shape-3 { width: 100px; height: 100px; background: #00d4ff; top: 30%; left: 70%; animation-delay: 4s; }
+        @keyframes float { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-30px) rotate(180deg)} }
+        .hero-content {
+            max-width: 1200px; margin: 0 auto; padding: 0 30px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 60px; align-items: center; position: relative; z-index: 1;
+        }
+        .hero-badge {
+            display: inline-block; background: rgba(108,99,255,0.2);
+            border: 1px solid rgba(108,99,255,0.4); color: #a78bfa;
+            padding: 8px 20px; border-radius: 20px; font-size: 14px;
+            font-weight: 600; margin-bottom: 20px; letter-spacing: 1px;
+        }
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif; font-size: 56px;
+            font-weight: 900; color: white; line-height: 1.2; margin-bottom: 20px;
+        }
+        .hero-text h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-text p { color: rgba(255,255,255,0.7); font-size: 18px; line-height: 1.8; margin-bottom: 40px; }
+        .hero-buttons { display: flex; gap: 20px; flex-wrap: wrap; }
+        .btn-primary {
+            background: var(--gradient); color: white; padding: 15px 35px;
+            border-radius: 30px; text-decoration: none; font-weight: 600;
+            font-size: 16px; transition: all 0.3s; box-shadow: 0 5px 20px rgba(108,99,255,0.4);
+            cursor: pointer; border: none; display: inline-block;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(108,99,255,0.6); }
+        .btn-outline {
+            border: 2px solid rgba(255,255,255,0.4); color: white;
+            padding: 15px 35px; border-radius: 30px; text-decoration: none;
+            font-weight: 600; font-size: 16px; transition: all 0.3s; cursor: pointer;
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+        .hero-stats { display: flex; gap: 40px; margin-top: 50px; }
+        .stat h4 { font-size: 32px; font-weight: 700; color: white; }
+        .stat p { color: rgba(255,255,255,0.5); font-size: 13px; }
+        .hero-image-area {
+            background: rgba(255,255,255,0.05); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 25px;
+            padding: 30px; animation: heroFloat 3s ease-in-out infinite;
+        }
+        @keyframes heroFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+        .hero-card-img {
+            width: 100%; height: 180px; background: var(--gradient);
+            border-radius: 15px; display: flex; align-items: center;
+            justify-content: center; font-size: 70px; margin-bottom: 20px;
+        }
+        .hero-card-content h3 { color: white; font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 10px; }
+        .hero-card-content p { color: rgba(255,255,255,0.6); font-size: 14px; }
+        .mini-stats { display: flex; gap: 15px; margin-top: 20px; justify-content: space-between; }
+        .mini-stat { text-align: center; background: rgba(255,255,255,0.05); padding: 12px 20px; border-radius: 12px; flex: 1; }
+        .mini-stat h5 { color: white; font-size: 18px; font-weight: 700; }
+        .mini-stat span { color: rgba(255,255,255,0.5); font-size: 11px; }
+
+        /* GENERAL */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-tag {
+            display: inline-block; background: linear-gradient(135deg,rgba(108,99,255,0.1),rgba(245,0,87,0.1));
+            color: var(--primary); padding: 8px 20px; border-radius: 20px;
+            font-size: 13px; font-weight: 600; margin-bottom: 15px; letter-spacing: 2px; text-transform: uppercase;
+        }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 900; color: var(--dark); margin-bottom: 15px; }
+        .section-sub { color: var(--gray); font-size: 16px; max-width: 500px; margin: 0 auto; }
+
+        /* FEATURED */
+        .featured { padding: 90px 0; background: white; }
+        .featured-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; }
+        .featured-post {
+            position: relative; border-radius: 25px; overflow: hidden;
+            height: 460px; cursor: pointer; transition: transform 0.3s;
+        }
+        .featured-post:hover { transform: scale(1.02); }
+        .featured-post-img {
+            width: 100%; height: 100%; display: flex; align-items: center;
+            justify-content: center; font-size: 90px;
+        }
+        .featured-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.92));
+            padding: 50px 30px 30px;
+        }
+        .post-category {
+            display: inline-block; background: var(--gradient); color: white;
+            padding: 5px 15px; border-radius: 15px; font-size: 11px;
+            font-weight: 700; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .featured-overlay h2 { font-family: 'Playfair Display', serif; color: white; font-size: 24px; margin-bottom: 15px; line-height: 1.4; }
+        .post-meta { display: flex; align-items: center; gap: 15px; color: rgba(255,255,255,0.7); font-size: 13px; flex-wrap: wrap; }
+        .avatar { width: 35px; height: 35px; border-radius: 50%; background: var(--gradient); border: 2px solid white; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px; }
+        .side-posts { display: flex; flex-direction: column; gap: 20px; }
+        .side-post {
+            display: flex; gap: 15px; padding: 20px; background: var(--light);
+            border-radius: 15px; cursor: pointer; transition: all 0.3s; border: 2px solid transparent;
+        }
+        .side-post:hover { border-color: var(--primary); transform: translateX(5px); background: white; box-shadow: 0 5px 20px rgba(108,99,255,0.1); }
+        .side-img { width: 90px; height: 90px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+        .side-content h4 { font-family: 'Playfair Display', serif; font-size: 15px; margin-bottom: 8px; color: var(--dark); line-height: 1.4; }
+        .side-content p { font-size: 13px; color: var(--gray); }
+
+        /* BLOG GRID */
+        .blog-section { padding: 90px 0; background: var(--light); }
+        .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .blog-card {
+            background: white; border-radius: 20px; overflow: hidden;
+            transition: all 0.4s; cursor: pointer; box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+        }
+        .blog-card:hover { transform: translateY(-12px); box-shadow: 0 25px 50px rgba(0,0,0,0.15); }
+        .card-img { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 65px; }
+        .card-body { padding: 25px; }
+        .card-tags { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
+        .tag { background: rgba(108,99,255,0.1); color: var(--primary); padding: 4px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+        .card-body h3 { font-family: 'Playfair Display', serif; font-size: 19px; margin-bottom: 12px; color: var(--dark); line-height: 1.5; }
+        .card-body p { color: var(--gray); font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid #f0f0f0; }
+        .author { display: flex; align-items: center; gap: 10px; }
+        .author-avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; font-weight: bold; background: var(--gradient); }
+        .author-info h5 { font-size: 13px; font-weight: 600; color: var(--dark); }
+        .author-info span { font-size: 12px; color: var(--gray); }
+        .card-actions { display: flex; gap: 15px; }
+        .action-btn { background: none; border: none; cursor: pointer; color: var(--gray); font-size: 13px; display: flex; align-items: center; gap: 5px; transition: color 0.3s; }
+        .action-btn:hover { color: var(--primary); }
+        .action-btn.liked { color: #f50057; }
+
+        /* CATEGORIES */
+        .categories { padding: 90px 0; background: white; }
+        .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+        .cat-card {
+            padding: 35px 20px; border-radius: 20px; text-align: center;
+            cursor: pointer; transition: all 0.4s; border: 2px solid #f0f0f0; position: relative; overflow: hidden;
+        }
+        .cat-card::before { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s; }
+        .cat-card:hover::before { opacity: 1; }
+        .cat-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); border-color: transparent; }
+        .c1::before{background:linear-gradient(135deg,#6c63ff,#a855f7)} .c2::before{background:linear-gradient(135deg,#f50057,#ff6b6b)}
+        .c3::before{background:linear-gradient(135deg,#00d4ff,#0099cc)} .c4::before{background:linear-gradient(135deg,#ff9800,#f50057)}
+        .c5::before{background:linear-gradient(135deg,#4caf50,#00d4ff)} .c6::before{background:linear-gradient(135deg,#9c27b0,#6c63ff)}
+        .c7::before{background:linear-gradient(135deg,#ff5722,#ff9800)} .c8::before{background:linear-gradient(135deg,#607d8b,#455a64)}
+        .cat-icon { font-size: 45px; margin-bottom: 15px; position: relative; z-index: 1; transition: transform 0.3s; }
+        .cat-card:hover .cat-icon { transform: scale(1.2); }
+        .cat-card h3 { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 8px; position: relative; z-index: 1; transition: color 0.3s; }
+        .cat-card p { font-size: 13px; color: var(--gray); position: relative; z-index: 1; transition: color 0.3s; }
+        .cat-card:hover h3, .cat-card:hover p { color: white; }
+
+        /* NEWSLETTER */
+        .newsletter {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            position: relative; overflow: hidden;
+        }
+        .newsletter::before {
+            content: ''; position: absolute; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(108,99,255,0.2), transparent);
+            top: -200px; right: -200px;
+        }
+        .newsletter-content { text-align: center; position: relative; z-index: 1; }
+        .newsletter-content h2 { font-family: 'Playfair Display', serif; font-size: 48px; color: white; margin-bottom: 15px; }
+        .newsletter-content p { color: rgba(255,255,255,0.7); font-size: 18px; margin-bottom: 40px; }
+        .nl-form { display: flex; gap: 15px; max-width: 550px; margin: 0 auto; }
+        .nl-form input {
+            flex: 1; padding: 18px 25px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1); color: white; font-size: 15px; outline: none;
+        }
+        .nl-form input::placeholder { color: rgba(255,255,255,0.5); }
+        .nl-form input:focus { border-color: var(--primary); }
+        .nl-form button {
+            background: var(--gradient); color: white; border: none;
+            padding: 18px 35px; border-radius: 50px; font-size: 15px;
+            font-weight: 600; cursor: pointer; transition: all 0.3s; white-space: nowrap;
+        }
+        .nl-form button:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(108,99,255,0.5); }
+
+        /* POPULAR */
+        .popular { padding: 90px 0; background: var(--light); }
+        .popular-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+        .popular-list { display: flex; flex-direction: column; gap: 20px; }
+        .popular-item {
+            display: flex; gap: 20px; background: white; padding: 25px;
+            border-radius: 15px; cursor: pointer; transition: all 0.3s; align-items: center;
+        }
+        .popular-item:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.1); transform: translateX(8px); }
+        .pop-num { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 900; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; min-width: 55px; line-height: 1; }
+        .pop-content h4 { font-family: 'Playfair Display', serif; font-size: 17px; margin-bottom: 8px; color: var(--dark); }
+        .pop-content p { font-size: 13px; color: var(--gray); }
+        .sidebar { display: flex; flex-direction: column; gap: 25px; }
+        .widget { background: white; border-radius: 20px; padding: 25px; }
+        .widget-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--dark); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #f0f0f0; }
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+        .cloud-tag { background: var(--light); color: var(--dark); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.3s; border: 2px solid transparent; }
+        .cloud-tag:hover { background: var(--gradient); color: white; transform: translateY(-2px); }
+        .recent-list { display: flex; flex-direction: column; gap: 15px; }
+        .recent-item { display: flex; gap: 12px; cursor: pointer; padding: 10px; border-radius: 10px; transition: background 0.3s; align-items: center; }
+        .recent-item:hover { background: var(--light); }
+        .rec-img { width: 60px; height: 60px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .rec-info h5 { font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 4px; line-height: 1.4; }
+        .rec-info span { font-size: 12px; color: var(--gray); }
+
+        /* ARTICLE PAGE */
+        .article-page { padding-top: 80px; min-height: 100vh; background: white; }
+        .article-hero {
+            height: 420px; display: flex; align-items: flex-end;
+            position: relative; overflow: hidden;
+        }
+        .article-hero-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 120px; }
+        .article-hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(transparent 30%, rgba(0,0,0,0.85));
+        }
+        .article-hero-content { position: relative; z-index: 1; padding: 40px; width: 100%; max-width: 900px; margin: 0 auto; }
+        .article-category {
+            display: inline-block; background: var(--gradient); color: white;
+            padding: 6px 18px; border-radius: 20px; font-size: 12px;
+            font-weight: 700; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .article-hero-content h1 { font-family: 'Playfair Display', serif; color: white; font-size: 38px; line-height: 1.3; margin-bottom: 20px; }
+        .article-meta { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .article-meta .avatar { width: 45px; height: 45px; font-size: 18px; }
+        .article-meta-info h5 { color: white; font-size: 15px; font-weight: 600; }
+        .article-meta-info span { color: rgba(255,255,255,0.7); font-size: 13px; }
+        .article-meta-right { margin-left: auto; display: flex; gap: 20px; }
+        .meta-stat { color: rgba(255,255,255,0.8); font-size: 14px; display: flex; align-items: center; gap: 6px; }
+
+        .article-body-container { max-width: 900px; margin: 0 auto; padding: 50px 30px; display: grid; grid-template-columns: 1fr 300px; gap: 50px; }
+        .article-content h2 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--dark); margin: 35px 0 15px; }
+        .article-content h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--dark); margin: 25px 0 12px; }
+        .article-content p { font-size: 17px; line-height: 1.9; color: #333; margin-bottom: 20px; }
+        .article-content ul, .article-content ol { padding-left: 25px; margin-bottom: 20px; }
+        .article-content li { font-size: 16px; line-height: 1.9; color: #333; margin-bottom: 8px; }
+        .article-content .highlight {
+            background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(245,0,87,0.08));
+            border-left: 4px solid var(--primary); padding: 20px 25px;
+            border-radius: 0 15px 15px 0; margin: 25px 0; font-style: italic; font-size: 18px; color: var(--dark);
+        }
+        .article-content .info-box {
+            background: #f0f4ff; border-radius: 15px; padding: 25px; margin: 25px 0;
+        }
+        .article-content .info-box h4 { color: var(--primary); margin-bottom: 10px; font-size: 16px; }
+        .article-content .info-box p { font-size: 15px; margin: 0; }
+        .article-tags { margin: 40px 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .article-tags span { font-weight: 600; color: var(--dark); }
+        .article-actions { display: flex; gap: 15px; margin: 30px 0; padding: 25px; background: var(--light); border-radius: 15px; align-items: center; }
+        .article-actions span { font-weight: 600; color: var(--dark); margin-right: 10px; }
+        .act-btn {
+            background: white; border: 2px solid #eee; padding: 10px 20px; border-radius: 25px;
+            cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; display: flex; align-items: center; gap: 8px;
+        }
+        .act-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .act-btn.liked { background: #fff0f5; border-color: #f50057; color: #f50057; }
+
+        /* AUTHOR BOX */
+        .author-box { background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 20px; padding: 35px; color: white; margin: 40px 0; }
+        .author-box-header { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; }
+        .author-big-avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-size: 32px; color: white; font-weight: bold; border: 3px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+        .author-box-info h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 5px; }
+        .author-box-info .title { color: #a78bfa; font-size: 14px; margin-bottom: 5px; }
+        .author-box-info a { color: rgba(255,255,255,0.6); font-size: 13px; text-decoration: none; }
+        .author-box-info a:hover { color: white; }
+        .author-box p { color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.8; }
+        .author-social { display: flex; gap: 10px; margin-top: 15px; }
+        .auth-soc { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s; }
+        .auth-soc:hover { background: var(--gradient); }
+
+        /* COMMENTS */
+        .comments-section { margin: 40px 0; }
+        .comments-section h3 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--dark); margin-bottom: 25px; }
+        .comment { background: var(--light); border-radius: 15px; padding: 20px; margin-bottom: 15px; }
+        .comment-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .comment-avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 16px; flex-shrink: 0; }
+        .comment-header-info h5 { font-size: 15px; font-weight: 600; color: var(--dark); }
+        .comment-header-info span { font-size: 12px; color: var(--gray); }
+        .comment p { font-size: 14px; color: #444; line-height: 1.7; }
+        .comment-form { background: var(--light); border-radius: 20px; padding: 30px; margin-top: 30px; }
+        .comment-form h4 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--dark); margin-bottom: 20px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
+        .form-group label { font-size: 14px; font-weight: 600; color: var(--dark); }
+        .form-group input, .form-group textarea {
+            padding: 14px 18px; border: 2px solid #eee; border-radius: 12px;
+            font-size: 14px; outline: none; font-family: inherit; transition: border 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .submit-btn {
+            background: var(--gradient); color: white; border: none; padding: 14px 35px;
+            border-radius: 25px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.3s;
+        }
+        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(108,99,255,0.4); }
+
+        /* ARTICLE SIDEBAR */
+        .article-sidebar { display: flex; flex-direction: column; gap: 25px; }
+        .art-widget { background: var(--light); border-radius: 20px; padding: 25px; }
+        .art-widget-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--dark); margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid #e0e0e0; }
+        .related-card { display: flex; gap: 12px; cursor: pointer; padding: 10px; border-radius: 10px; transition: background 0.3s; margin-bottom: 10px; }
+        .related-card:hover { background: white; }
+        .related-img { width: 65px; height: 65px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+        .related-info h5 { font-size: 13px; font-weight: 600; color: var(--dark); line-height: 1.4; margin-bottom: 5px; }
+        .related-info span { font-size: 12px; color: var(--gray); }
+        .toc-list { list-style: none; }
+        .toc-list li { padding: 8px 0; border-bottom: 1px solid #e8e8e8; }
+        .toc-list li a { text-decoration: none; color: var(--gray); font-size: 14px; transition: color 0.3s; display: flex; align-items: center; gap: 8px; }
+        .toc-list li a:hover { color: var(--primary); }
+        .toc-list li a::before { content: '▸'; color: var(--primary); font-size: 12px; }
+
+        /* ABOUT PAGE */
+        .about-page { padding-top: 80px; }
+        .about-hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 100px 0; text-align: center; position: relative; overflow: hidden;
+        }
+        .about-hero::before { content: ''; position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(108,99,255,0.2), transparent); top: -200px; right: -200px; border-radius: 50%; }
+        .about-hero-content { position: relative; z-index: 1; }
+        .profile-img { width: 130px; height: 130px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-size: 50px; color: white; margin: 0 auto 25px; border: 5px solid rgba(255,255,255,0.2); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .about-hero-content h1 { font-family: 'Playfair Display', serif; font-size: 48px; color: white; margin-bottom: 10px; }
+        .about-hero-content .title { color: #a78bfa; font-size: 18px; margin-bottom: 20px; }
+        .about-hero-content p { color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 30px; font-size: 16px; line-height: 1.8; }
+        .about-socials { display: flex; justify-content: center; gap: 12px; }
+        .about-social { width: 45px; height: 45px; border-radius: 12px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+        .about-social:hover { background: var(--gradient); transform: translateY(-5px); }
+        .about-body { padding: 80px 0; background: white; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+        .about-section h2 { font-family: 'Playfair Display', serif; font-size: 34px; color: var(--dark); margin-bottom: 20px; }
+        .about-section p { font-size: 16px; color: #444; line-height: 1.9; margin-bottom: 15px; }
+        .skills { display: flex; flex-direction: column; gap: 15px; }
+        .skill-item { }
+        .skill-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--dark); }
+        .skill-bar { height: 8px; background: #f0f0f0; border-radius: 10px; overflow: hidden; }
+        .skill-fill { height: 100%; border-radius: 10px; background: var(--gradient); transition: width 1.5s ease; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; padding: 60px 0; }
+        .stat-box { background: var(--light); border-radius: 20px; padding: 35px 20px; text-align: center; }
+        .stat-box h3 { font-family: 'Playfair Display', serif; font-size: 40px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; margin-bottom: 8px; }
+        .stat-box p { color: var(--gray); font-size: 14px; font-weight: 500; }
+        .contact-section { padding: 80px 0; background: var(--light); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+        .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--dark); margin-bottom: 20px; }
+        .contact-info p { color: #444; font-size: 16px; line-height: 1.8; margin-bottom: 30px; }
+        .contact-item { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; padding: 18px 25px; background: white; border-radius: 15px; }
+        .contact-icon { width: 50px; height: 50px; background: var(--gradient); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px; flex-shrink: 0; }
+        .contact-text h5 { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 3px; }
+        .contact-text a, .contact-text span { color: var(--gray); font-size: 14px; text-decoration: none; }
+        .contact-text a:hover { color: var(--primary); }
+        .contact-form { background: white; border-radius: 25px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+        .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--dark); margin-bottom: 25px; }
+
+        /* FOOTER */
+        footer { background: #1a1a2e; color: white; padding: 80px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; margin-bottom: 50px; }
+        .footer-brand p { color: rgba(255,255,255,0.6); font-size: 15px; line-height: 1.8; margin: 20px 0 25px; }
+        .socials { display: flex; gap: 12px; }
+        .social { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+        .social:hover { background: var(--gradient); transform: translateY(-5px); }
+        .footer-col h4 { font-size: 17px; font-weight: 700; margin-bottom: 25px; position: relative; }
+        .footer-col h4::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 30px; height: 3px; background: var(--gradient); }
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 5px; }
+        .footer-col ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; transition: all 0.3s; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+        .footer-col ul a:hover { color: white; transform: translateX(5px); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .footer-bottom p { color: rgba(255,255,255,0.5); font-size: 14px; }
+        .footer-btm-links { display: flex; gap: 25px; }
+        .footer-btm-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .footer-btm-links a:hover { color: white; }
+
+        /* BACK TOP & PROGRESS */
+        .back-top { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: var(--gradient); color: white; border: none; border-radius: 15px; font-size: 18px; cursor: pointer; opacity: 0; transform: translateY(20px); transition: all 0.3s; z-index: 999; box-shadow: 0 5px 20px rgba(108,99,255,0.4); }
+        .back-top.show { opacity: 1; transform: translateY(0); }
+        .back-top:hover { transform: translateY(-5px); }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--gradient); z-index: 9999; transition: width 0.1s; }
+
+        /* ANIMATIONS */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+        .fade-up.show { opacity: 1; transform: translateY(0); }
+
+        /* SEARCH BAR */
+        .search-bar { background: white; padding: 20px 30px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); }
+        .search-inner { max-width: 1200px; margin: 0 auto; display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+        .search-input { flex: 1; padding: 12px 20px; border: 2px solid #eee; border-radius: 25px; font-size: 15px; outline: none; font-family: inherit; min-width: 200px; }
+        .search-input:focus { border-color: var(--primary); }
+        .search-btn { background: var(--gradient); color: white; border: none; padding: 12px 25px; border-radius: 25px; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+        .filter-tab { padding: 8px 18px; border-radius: 20px; border: 2px solid #eee; background: white; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .filter-tab.active, .filter-tab:hover { background: var(--gradient); color: white; border-color: transparent; }
+
+        /* RESPONSIVE */
+        @media(max-width:1024px) { .cat-grid{grid-template-columns:repeat(3,1fr)} .footer-grid{grid-template-columns:1fr 1fr} .article-body-container{grid-template-columns:1fr} .about-grid{grid-template-columns:1fr} .contact-grid{grid-template-columns:1fr} }
+        @media(max-width:768px) {
+            .hamburger{display:flex} .nav-links{display:none;position:fixed;inset:0;background:var(--dark);flex-direction:column;justify-content:center;gap:30px;z-index:999}
+            .nav-links.open{display:flex} .nav-links a{font-size:22px!important;color:white!important;-webkit-text-fill-color:white!important}
+            .hero-content{grid-template-columns:1fr;text-align:center;padding-top:80px} .hero-text h1{font-size:36px} .hero-buttons{justify-content:center} .hero-image-area{display:none}
+            .hero-stats{justify-content:center} .featured-grid{grid-template-columns:1fr} .blog-grid{grid-template-columns:1fr} .cat-grid{grid-template-columns:repeat(2,1fr)}
+            .popular-grid{grid-template-columns:1fr} .nl-form{flex-direction:column} .footer-grid{grid-template-columns:1fr;gap:30px}
+            .footer-bottom{flex-direction:column;text-align:center} .section-title{font-size:30px} .stats-grid{grid-template-columns:repeat(2,1fr)}
+            .article-hero-content h1{font-size:26px} .form-row{grid-template-columns:1fr} .article-meta-right{display:none}
+        }
+        @media(max-width:480px) { .cat-grid{grid-template-columns:1fr} .hero-text h1{font-size:28px} .article-hero{height:320px} .article-hero-content h1{font-size:22px} }
+    </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+    <div class="nav-container">
+        <span class="logo" onclick="showPage('home')">✍️ Inkspire</span>
+        <ul class="nav-links" id="navLinks">
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('articles')">Articles</a></li>
+            <li><a onclick="scrollToSection('categories-section')">Categories</a></li>
+            <li><a onclick="showPage('about')">About</a></li>
+            <li><a onclick="showPage('contact')" class="nav-btn">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="page-home" class="page active">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">🔥 Curated by Inam ul Haq</div>
+                <h1>Discover Stories That <span>Inspire & Educate</span></h1>
+                <p>Thoughtfully written articles on technology, health, finance, travel & more — by a curious mind for curious minds.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="showPage('articles')"><i class="fas fa-book-open"></i> Start Reading</button>
+                    <button class="btn-outline" onclick="showPage('about')"><i class="fas fa-user"></i> About Author</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><h4>12+</h4><p>Articles</p></div>
+                    <div class="stat"><h4>8</h4><p>Categories</p></div>
+                    <div class="stat"><h4>1</h4><p>Author</p></div>
+                </div>
+            </div>
+            <div class="hero-image-area">
+                <div class="hero-card-img">📝</div>
+                <div class="hero-card-content">
+                    <h3>Top Article This Week</h3>
+                    <p>The Future of Artificial Intelligence: What You Need to Know in 2024</p>
+                </div>
+                <div class="mini-stats">
+                    <div class="mini-stat"><h5>5.2K</h5><span>👁 Views</span></div>
+                    <div class="mini-stat"><h5>341</h5><span>❤️ Likes</span></div>
+                    <div class="mini-stat"><h5>89</h5><span>💬 Comments</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="featured">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-tag">🔥 Featured</div>
+                <h2 class="section-title">Must-Read Articles</h2>
+                <p class="section-sub">Hand-picked stories you shouldn't miss</p>
+            </div>
+            <div class="featured-grid fade-up">
+                <div class="featured-post" onclick="openArticle(0)" style="">
+                    <div class="featured-post-img" style="background:linear-gradient(135deg,#6c63ff,#f50057)">🤖</div>
+                    <div class="featured-overlay">
+                        <span class="post-category">Technology</span>
+                        <h2>The Future of Artificial Intelligence: What You Need to Know in 2024</h2>
+                        <div class="post-meta">
+                            <div class="avatar">I</div>
+                            <span>Inam ul Haq</span>
+                            <span>•</span><span>Dec 15, 2024</span>
+                            <span>•</span><span>10 min read</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="side-posts">
+                    <div class="side-post" onclick="openArticle(3)">
+                        <div class="side-img" style="background:linear-gradient(135deg,#f50057,#ff6b6b)">💪</div>
+                        <div class="side-content">
+                            <span class="post-category" style="font-size:10px;padding:3px 10px">Health</span>
+                            <h4>10 Science-Backed Habits for a Healthier Life</h4>
+                            <p>7 min read • Dec 12, 2024</p>
+                        </div>
+                    </div>
+                    <div class="side-post" onclick="openArticle(5)">
+                        <div class="side-img" style="background:linear-gradient(135deg,#ff9800,#f50057)">💰</div>
+                        <div class="side-content">
+                            <span class="post-category" style="font-size:10px;padding:3px 10px">Finance</span>
+                            <h4>How to Build Wealth from Scratch: A Beginner's Investment Guide</h4>
+                            <p>9 min read • Dec 10, 2024</p>
+                        </div>
+                    </div>
+                    <div class="side-post" onclick="openArticle(1)">
+                        <div class="side-img" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">🐍</div>
+                        <div class="side-content">
+                            <span class="post-category" style="font-size:10px;padding:3px 10px">Technology</span>
+                            <h4>Python in 2024: Why It Remains the World's Most Popular Language</h4>
+                            <p>8 min read • Dec 13, 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LATEST ARTICLES -->
+    <section class="blog-section">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-tag">📚 Latest</div>
+                <h2 class="section-title">Fresh Articles</h2>
+                <p class="section-sub">Stay updated with the newest stories</p>
+            </div>
+            <div class="blog-grid" id="homeGrid"></div>
+            <div style="text-align:center;margin-top:50px;">
+                <button class="btn-primary" onclick="showPage('articles')">View All Articles <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories" id="categories-section">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-tag">🗂️ Explore</div>
+                <h2 class="section-title">Browse Categories</h2>
+                <p class="section-sub">Find articles that match your passion</p>
+            </div>
+            <div class="cat-grid fade-up">
+                <div class="cat-card c1" onclick="filterByCategory('Technology')"><div class="cat-icon">🤖</div><h3>Technology</h3><p>3 Articles</p></div>
+                <div class="cat-card c2" onclick="filterByCategory('Health')"><div class="cat-icon">💪</div><h3>Health</h3><p>2 Articles</p></div>
+                <div class="cat-card c3" onclick="filterByCategory('Travel')"><div class="cat-icon">✈️</div><h3>Travel</h3><p>2 Articles</p></div>
+                <div class="cat-card c4" onclick="filterByCategory('Finance')"><div class="cat-icon">💰</div><h3>Finance</h3><p>2 Articles</p></div>
+                <div class="cat-card c5" onclick="filterByCategory('Lifestyle')"><div class="cat-icon">🌿</div><h3>Lifestyle</h3><p>1 Article</p></div>
+                <div class="cat-card c6" onclick="filterByCategory('Science')"><div class="cat-icon">🔬</div><h3>Science</h3><p>1 Article</p></div>
+                <div class="cat-card c7" onclick="filterByCategory('Food')"><div class="cat-icon">🍳</div><h3>Food</h3><p>1 Article</p></div>
+                <div class="cat-card c8" onclick="filterByCategory('Psychology')"><div class="cat-icon">🧠</div><h3>Psychology</h3><p>1 Article</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <div class="newsletter-content container fade-up">
+            <div class="section-tag" style="background:rgba(108,99,255,0.2);color:#a78bfa;">📬 Newsletter</div>
+            <h2>Never Miss a Story</h2>
+            <p>Get the best articles from Inkspire delivered straight to your inbox every week</p>
+            <div class="nl-form">
+                <input type="email" id="nlEmail" placeholder="Enter your email address...">
+                <button onclick="subscribeNewsletter()"><i class="fas fa-paper-plane"></i> Subscribe Free</button>
+            </div>
+            <p style="margin-top:20px;font-size:13px;color:rgba(255,255,255,0.4);">No spam. Unsubscribe anytime. 100% Free.</p>
+        </div>
+    </section>
+
+    <!-- POPULAR -->
+    <section class="popular">
+        <div class="container">
+            <div class="section-header fade-up">
+                <div class="section-tag">🏆 Most Read</div>
+                <h2 class="section-title">Popular Articles</h2>
+                <p class="section-sub">Articles everyone is talking about</p>
+            </div>
+            <div class="popular-grid">
+                <div class="popular-list fade-up" id="popularList"></div>
+                <div class="sidebar fade-up">
+                    <div class="widget">
+                        <h3 class="widget-title">Popular Tags</h3>
+                        <div class="tag-cloud">
+                            <span class="cloud-tag" onclick="filterByCategory('Technology')">AI</span>
+                            <span class="cloud-tag" onclick="filterByCategory('Travel')">Travel</span>
+                            <span class="cloud-tag" onclick="filterByCategory('Health')">Health</span>
+                            <span class="cloud-tag" onclick="filterByCategory('Finance')">Finance</span>
+                            <span class="cloud-tag" onclick="filterByCategory('Science')">Science</span>
+                            <span class="cloud-tag" onclick="filterByCategory('Food')">Food</span>
+                            <span class="cloud-tag" onclick="filterByCategory('Technology')">Python</span>
+                            <span class="cloud-tag" onclick="filterByCategory('Psychology')">Mind</span>
+                            <span class="cloud-tag" onclick="filterByCategory('Lifestyle')">Lifestyle</span>
+                            <span class="cloud-tag" onclick="filterByCategory('Health')">Fitness</span>
+                        </div>
+                    </div>
+                    <div class="widget">
+                        <h3 class="widget-title">About Author</h3>
+                        <div style="text-align:center;padding:10px 0;">
+                            <div style="width:80px;height:80px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:30px;color:white;font-weight:bold;margin:0 auto 15px;">I</div>
+                            <h4 style="font-family:'Playfair Display',serif;font-size:18px;color:var(--dark);margin-bottom:8px;">Inam ul Haq</h4>
+                            <p style="font-size:13px;color:var(--gray);margin-bottom:15px;">Writer • Blogger • Tech Enthusiast</p>
+                            <p style="font-size:13px;color:#444;line-height:1.7;margin-bottom:15px;">Passionate about technology, health, and helping people live better lives through knowledge.</p>
+                            <button class="btn-primary" style="font-size:13px;padding:10px 20px;" onclick="showPage('about')">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div><!-- END HOME PAGE -->
+
+<!-- ==================== ARTICLES PAGE ==================== -->
+<div id="page-articles" class="page">
+    <div style="padding-top:80px;min-height:100vh;background:var(--light);">
+        <div class="search-bar">
+            <div class="search-inner">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search articles..." oninput="searchArticles()">
+                <button class="search-btn" onclick="searchArticles()"><i class="fas fa-search"></i> Search</button>
+                <div class="filter-tabs" id="filterTabs">
+                    <button class="filter-tab active" onclick="filterTab('All',this)">All</button>
+                    <button class="filter-tab" onclick="filterTab('Technology',this)">Technology</button>
+                    <button class="filter-tab" onclick="filterTab('Health',this)">Health</button>
+                    <button class="filter-tab" onclick="filterTab('Finance',this)">Finance</button>
+                    <button class="filter-tab" onclick="filterTab('Travel',this)">Travel</button>
+                    <button class="filter-tab" onclick="filterTab('Lifestyle',this)">Lifestyle</button>
+                    <button class="filter-tab" onclick="filterTab('Science',this)">Science</button>
+                    <button class="filter-tab" onclick="filterTab('Food',this)">Food</button>
+                    <button class="filter-tab" onclick="filterTab('Psychology',this)">Psychology</button>
+                </div>
+            </div>
+        </div>
+        <div class="container" style="padding-top:50px;padding-bottom:80px;">
+            <div class="blog-grid" id="articlesGrid"></div>
+            <div id="noResults" style="display:none;text-align:center;padding:60px 20px;">
+                <div style="font-size:60px;margin-bottom:20px;">🔍</div>
+                <h3 style="font-family:'Playfair Display',serif;font-size:26px;color:var(--dark);margin-bottom:10px;">No Articles Found</h3>
+                <p style="color:var(--gray);">Try a different search term or category</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== ARTICLE DETAIL PAGE ==================== -->
+<div id="page-article" class="page">
+    <div class="article-page">
+        <div class="article-hero" id="articleHero">
+            <div class="article-hero-bg" id="articleHeroBg"></div>
+            <div class="article-hero-overlay"></div>
+            <div class="article-hero-content">
+                <span class="article-category" id="articleCat"></span>
+                <h1 id="articleTitle"></h1>
+                <div class="article-meta">
+                    <div class="avatar" style="width:45px;height:45px;font-size:18px;">I</div>
+                    <div class="article-meta-info">
+                        <h5>Inam ul Haq</h5>
+                        <span id="articleDate"></span>
+                    </div>
+                    <div class="article-meta-right">
+                        <span class="meta-stat"><i class="fas fa-eye"></i> <span id="articleViews"></span></span>
+                        <span class="meta-stat"><i class="fas fa-clock"></i> <span id="articleRead"></span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="article-body-container">
+            <div>
+                <div class="article-content" id="articleBody"></div>
+                <div class="article-tags" id="articleTags"></div>
+                <div class="article-actions">
+                    <span>Did you enjoy this article?</span>
+                    <button class="act-btn" id="likeBtn" onclick="toggleLike()"><i class="fas fa-heart"></i> <span id="likeCount">0</span> Likes</button>
+                    <button class="act-btn" onclick="shareArticle()"><i class="fas fa-share-alt"></i> Share</button>
+                    <button class="act-btn" onclick="bookmarkArticle()"><i class="fas fa-bookmark"></i> Save</button>
+                </div>
+                <div class="author-box">
+                    <div class="author-box-header">
+                        <div class="author-big-avatar">I</div>
+                        <div class="author-box-info">
+                            <h3>Inam ul Haq</h3>
+                            <div class="title">✍️ Writer & Content Creator</div>
+                            <a href="mailto:inamu3174@gmail.com"><i class="fas fa-envelope"></i> inamu3174@gmail.com</a>
+                        </div>
+                    </div>
+                    <p>Hello! I'm Inam ul Haq — a passionate writer and lifelong learner. I create in-depth, research-backed articles on technology, health, finance, travel, and personal growth. My goal is to make complex topics accessible and inspire readers to live more informed, fulfilling lives.</p>
+                    <div class="author-social">
+                        <a href="mailto:inamu3174@gmail.com" class="auth-soc"><i class="fas fa-envelope"></i></a>
+                        <a href="#" class="auth-soc"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="auth-soc"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="auth-soc"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="comments-section">
+                    <h3>💬 Comments (<span id="commentCount">3</span>)</h3>
+                    <div id="commentsList"></div>
+                    <div class="comment-form">
+                        <h4>Leave a Comment</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Your Name *</label>
+                                <input type="text" id="cmtName" placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Your Email *</label>
+                                <input type="email" id="cmtEmail" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Comment *</label>
+                            <textarea id="cmtText" placeholder="Share your thoughts..."></textarea>
+                        </div>
+                        <button class="submit-btn" onclick="submitComment()"><i class="fas fa-paper-plane"></i> Post Comment</button>
+                    </div>
+                </div>
+            </div>
+            <div class="article-sidebar">
+                <div class="art-widget">
+                    <h3 class="art-widget-title">📋 Table of Contents</h3>
+                    <ul class="toc-list" id="tocList"></ul>
+                </div>
+                <div class="art-widget">
+                    <h3 class="art-widget-title">📖 Related Articles</h3>
+                    <div id="relatedArticles"></div>
+                </div>
+                <div class="art-widget" style="background:linear-gradient(135deg,#1a1a2e,#16213e);color:white;">
+                    <h3 style="font-family:'Playfair Display',serif;font-size:18px;color:white;margin-bottom:15px;">📬 Newsletter</h3>
+                    <p style="font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:15px;">Get articles delivered to your inbox weekly</p>
+                    <input type="email" id="sideNlEmail" placeholder="Your email..." style="width:100%;padding:12px 15px;border-radius:25px;border:2px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:white;font-size:14px;outline:none;margin-bottom:10px;">
+                    <button onclick="subscribeNewsletter()" style="width:100%;background:var(--gradient);color:white;border:none;padding:12px;border-radius:25px;font-size:14px;font-weight:600;cursor:pointer;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== ABOUT PAGE ==================== -->
+<div id="page-about" class="page">
+    <div class="about-page">
+        <div class="about-hero">
+            <div class="about-hero-content container">
+                <div class="profile-img">I</div>
+                <h1>Inam ul Haq</h1>
+                <div class="title">✍️ Writer • Blogger • Tech Enthusiast • Knowledge Sharer</div>
+                <p>Welcome to Inkspire — my personal space where I share research-backed articles on the topics I'm passionate about. From cutting-edge technology to healthy living, financial freedom to travel adventures.</p>
+                <div class="about-socials">
+                    <a href="mailto:inamu3174@gmail.com" class="about-social"><i class="fas fa-envelope"></i></a>
+                    <a href="#" class="about-social"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="about-social"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="about-social"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="about-social"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="about-body">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-box"><h3>12+</h3><p>Articles Written</p></div>
+                    <div class="stat-box"><h3>8</h3><p>Categories Covered</p></div>
+                    <div class="stat-box"><h3>5K+</h3><p>Monthly Readers</p></div>
+                    <div class="stat-box"><h3>100%</h3><p>Passion Driven</p></div>
+                </div>
+                <div class="about-grid">
+                    <div class="about-section">
+                        <h2>My Story 📖</h2>
+                        <p>Hi! I'm <strong>Inam ul Haq</strong> — a writer, lifelong learner, and technology enthusiast based in Pakistan. I started Inkspire as a personal project to share knowledge and stories that I wish existed when I was learning about the world.</p>
+                        <p>My writing journey began out of pure curiosity. I found myself spending hours reading about AI, personal finance, psychology, and health — and I wanted a place to distill that knowledge into clear, actionable articles that anyone could benefit from.</p>
+                        <p>Every article on Inkspire is thoroughly researched, written with care, and designed to give you real value — not just clicks. I believe that good writing can genuinely change lives, and that's what drives me to keep publishing.</p>
+                        <p>When I'm not writing, you'll find me exploring new tech tools, experimenting in the kitchen, or planning my next travel adventure!</p>
+                    </div>
+                    <div class="about-section">
+                        <h2>My Expertise 🎯</h2>
+                        <div class="skills">
+                            <div class="skill-item">
+                                <div class="skill-header"><span>Technology & AI</span><span>90%</span></div>
+                                <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-header"><span>Health & Wellness</span><span>80%</span></div>
+                                <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-header"><span>Personal Finance</span><span>75%</span></div>
+                                <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-header"><span>Travel Writing</span><span>70%</span></div>
+                                <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-header"><span>Psychology & Mindset</span><span>85%</span></div>
+                                <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-header"><span>Content Writing</span><span>92%</span></div>
+                                <div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="contact-section" id="contact-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2>Get In Touch 👋</h2>
+                        <p>Have a question, collaboration idea, or just want to say hello? I'd love to hear from you! Whether it's feedback on an article or a potential project, feel free to reach out.</p>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-text"><h5>Email</h5><a href="mailto:inamu3174@gmail.com">inamu3174@gmail.com</a></div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-globe"></i></div>
+                            <div class="contact-text"><h5>Website</h5><span>inkspire.blog</span></div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contact-text"><h5>Location</h5><span>India🇮🇳</span></div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                            <div class="contact-text"><h5>Response Time</h5><span>Within 24 hours</span></div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>Send a Message</h3>
+                        <div class="form-group"><label>Your Name</label><input type="text" id="ctName" placeholder="Your full name"></div>
+                        <div class="form-group"><label>Email Address</label><input type="email" id="ctEmail" placeholder="your@email.com"></div>
+                        <div class="form-group"><label>Subject</label><input type="text" id="ctSubject" placeholder="What's this about?"></div>
+                        <div class="form-group"><label>Message</label><textarea id="ctMessage" placeholder="Write your message here..."></textarea></div>
+                        <button class="submit-btn" onclick="sendContactForm()"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <span class="logo" onclick="showPage('home')" style="cursor:pointer;">✍️ Inkspire</span>
+                <p>A personal blog by Inam ul Haq — sharing knowledge, stories and insights on technology, health, finance, and life. Written with heart, backed by research.</p>
+                <div class="socials">
+                    <a href="mailto:inamu3174@gmail.com" class="social"><i class="fas fa-envelope"></i></a>
+                    <a href="#" class="social"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a onclick="filterByCategory('Technology')"><i class="fas fa-chevron-right"></i> Technology</a></li>
+                    <li><a onclick="filterByCategory('Health')"><i class="fas fa-chevron-right"></i> Health</a></li>
+                    <li><a onclick="filterByCategory('Travel')"><i class="fas fa-chevron-right"></i> Travel</a></li>
+                    <li><a onclick="filterByCategory('Finance')"><i class="fas fa-chevron-right"></i> Finance</a></li>
+                    <li><a onclick="filterByCategory('Lifestyle')"><i class="fas fa-chevron-right"></i> Lifestyle</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Pages</h4>
+                <ul>
+                    <li><a onclick="showPage('home')"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a onclick="showPage('articles')"><i class="fas fa-chevron-right"></i> All Articles</a></li>
+                    <li><a onclick="showPage('about')"><i class="fas fa-chevron-right"></i> About Me</a></li>
+                    <li><a onclick="showPage('contact')"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:inamu3174@gmail.com"><i class="fas fa-envelope"></i> inamu3174@gmail.com</a></li>
+                    <li><a><i class="fas fa-map-marker-alt"></i> India 🇮🇳</a></li>
+                    <li><a><i class="fas fa-clock"></i> 24hr Response</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Inkspire by <strong>Inam ul Haq</strong>. All rights reserved. Made with ❤️</p>
+            <div class="footer-btm-links">
+                <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Sitemap</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// ===================== ARTICLES DATA =====================
+const articles = [
+    {
+        id: 0,
+        title: "The Future of Artificial Intelligence: What You Need to Know in 2024",
+        category: "Technology",
+        emoji: "🤖",
+        gradient: "linear-gradient(135deg,#6c63ff,#a855f7)",
+        date: "December 15, 2024",
+        readTime: "10 min read",
+        views: "5,234",
+        likes: 341,
+        tags: ["AI", "Technology", "Machine Learning", "Future"],
+        excerpt: "Artificial Intelligence is no longer science fiction. From ChatGPT to self-driving cars, AI is reshaping every industry. Here's everything you need to understand about the AI revolution happening right now.",
+        toc: ["What is Artificial Intelligence?", "Key AI Breakthroughs in 2024", "AI in Everyday Life", "Industries Being Transformed", "Ethical Concerns", "The Future Ahead"],
+        comments: [
+            { name: "Ahmed Khan", avatar: "A", color: "#6c63ff", date: "Dec 16, 2024", text: "Excellent breakdown of AI trends! The section on ethical concerns is especially important and often overlooked in mainstream media." },
+            { name: "Sara Malik", avatar: "S", color: "#f50057", date: "Dec 16, 2024", text: "Really well-written. I never realized how much AI is already embedded in our daily lives. Eye-opening article, Inam!" },
+            { name: "Ali Raza", avatar: "A", color: "#ff9800", date: "Dec 17, 2024", text: "The future predictions section is fascinating. Do you think AGI will really happen within the next decade?" }
+        ],
+        content: `
+            <p>Artificial Intelligence is the defining technology of our era. In 2024, we stand at an extraordinary inflection point — AI systems can write poetry, diagnose cancer, compose music, drive cars, and hold conversations that are nearly indistinguishable from humans. But what does this actually mean for you, your career, and the world?</p>
+            
+            <div class="highlight">"Artificial Intelligence is not a tool that replaces human intelligence — it's a mirror that reflects and amplifies it. The question is not whether AI will change the world, but how we will guide that change." — Inam ul Haq</div>
+
+            <h2>What is Artificial Intelligence?</h2>
+            <p>At its core, Artificial Intelligence refers to the simulation of human intelligence in machines programmed to think, learn, and problem-solve. Modern AI systems are built on machine learning — algorithms that improve automatically through experience — and deep learning, which uses neural networks inspired by the human brain.</p>
+            <p>The AI you interact with today — from Siri answering your questions to Netflix recommending your next show — is called <strong>Narrow AI</strong>. It excels at specific tasks. Scientists are working toward <strong>Artificial General Intelligence (AGI)</strong>, a system that could perform any intellectual task that a human can.</p>
+
+            <h2>Key AI Breakthroughs in 2024</h2>
+            <p>This year has seen remarkable milestones in the AI landscape:</p>
+            <ul>
+                <li><strong>GPT-4 Turbo & Gemini Ultra</strong> — Large language models now capable of understanding images, code, and complex reasoning tasks with near-human accuracy.</li>
+                <li><strong>AlphaFold 3</strong> — DeepMind's protein structure predictor expanded to model DNA, RNA, and small molecules, revolutionizing drug discovery.</li>
+                <li><strong>Sora by OpenAI</strong> — Text-to-video AI that generates realistic, minutes-long videos from simple text descriptions.</li>
+                <li><strong>AI Coding Assistants</strong> — GitHub Copilot, Cursor, and similar tools are writing up to 40% of code at major tech companies.</li>
+                <li><strong>Autonomous Vehicles</strong> — Waymo completed over 700,000 paid robotaxi rides without a human driver in 2024.</li>
+            </ul>
+
+            <h2>AI in Everyday Life</h2>
+            <p>You may not realize it, but AI is deeply woven into your daily routine already. Consider how many times today you've benefited from AI:</p>
+            <ul>
+                <li>🎵 Spotify's AI chose the perfect playlist for your mood</li>
+                <li>📧 Gmail's AI filtered out spam and suggested email replies</li>
+                <li>🛒 Amazon recommended products you actually want</li>
+                <li>🚗 Google Maps found the fastest route avoiding traffic in real time</li>
+                <li>💊 Your health app detected unusual patterns in your sleep or heart rate</li>
+                <li>📱 Face ID unlocked your phone in milliseconds</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>📊 Did You Know?</h4>
+                <p>According to McKinsey Global Institute, AI could contribute up to \$13 trillion to the global economy by 2030, potentially raising global GDP by around 1.2% per year. That's larger than the current GDPs of Germany and Japan combined.</p>
+            </div>
+
+            <h2>Industries Being Transformed</h2>
+            <p>Every major industry is undergoing an AI-driven transformation:</p>
+            <ul>
+                <li><strong>Healthcare:</strong> AI systems like Google's LYNA detect metastatic breast cancer with 99% accuracy. AI-powered drug discovery is reducing development time from 12 years to under 4 years.</li>
+                <li><strong>Finance:</strong> JPMorgan's AI contract analysis tool does in seconds what used to take 360,000 hours of lawyer work annually.</li>
+                <li><strong>Education:</strong> Adaptive learning platforms create personalized curricula for each student based on their learning style and pace.</li>
+                <li><strong>Agriculture:</strong> AI-powered drones and sensors optimize crop yields, reduce pesticide use by 90%, and predict weather impacts on harvests.</li>
+                <li><strong>Manufacturing:</strong> AI-driven predictive maintenance reduces equipment downtime by up to 50%, saving billions globally.</li>
+            </ul>
+
+            <h2>Ethical Concerns We Cannot Ignore</h2>
+            <p>With great power comes great responsibility. AI raises profound ethical questions that society must urgently address:</p>
+            <ul>
+                <li><strong>Job Displacement:</strong> The World Economic Forum estimates AI will displace 85 million jobs by 2025, while creating 97 million new ones. The transition won't be smooth for everyone.</li>
+                <li><strong>Bias and Fairness:</strong> AI systems trained on biased data perpetuate discrimination in hiring, lending, criminal justice, and healthcare.</li>
+                <li><strong>Privacy:</strong> Facial recognition and surveillance AI threaten civil liberties when deployed without proper regulation.</li>
+                <li><strong>Deepfakes:</strong> AI-generated fake videos and audio are becoming indistinguishable from real ones, posing risks to democracy and truth.</li>
+                <li><strong>Autonomous Weapons:</strong> The development of AI-powered lethal autonomous weapons systems raises critical questions about accountability in warfare.</li>
+            </ul>
+
+            <div class="highlight">"The ethical development of AI is not a technical challenge — it is a human challenge. It requires diverse voices, democratic oversight, and an unwavering commitment to human dignity."</div>
+
+            <h2>The Future Ahead</h2>
+            <p>Looking ahead, the next decade will be transformational. Here's what experts predict:</p>
+            <ul>
+                <li><strong>2025-2027:</strong> AI agents that can autonomously complete multi-step tasks — booking travel, managing projects, running analyses — become mainstream.</li>
+                <li><strong>2028-2030:</strong> AI tutors provide world-class personalized education to children in developing countries for free, eliminating educational inequality.</li>
+                <li><strong>2030+:</strong> The first strong candidates for Artificial General Intelligence emerge, requiring entirely new frameworks for governance, rights, and ethics.</li>
+            </ul>
+            <p>The future of AI is not predetermined. It will be shaped by the choices we make today — about investment, regulation, education, and values. The most important thing you can do is stay informed, stay curious, and participate in these conversations.</p>
+            <p>AI is not something that happens to us. We are the ones building it, deploying it, regulating it, and living with its consequences. The future belongs to those who understand it.</p>
+        `
+    },
+    {
+        id: 1,
+        title: "Python in 2024: Why It Remains the World's Most Popular Programming Language",
+        category: "Technology",
+        emoji: "🐍",
+        gradient: "linear-gradient(135deg,#4facfe,#00f2fe)",
+        date: "December 13, 2024",
+        readTime: "8 min read",
+        views: "3,891",
+        likes: 278,
+        tags: ["Python", "Programming", "Technology", "Coding"],
+        excerpt: "Python has dominated programming rankings for years. But why does a language created in 1991 still beat modern competitors? The answer reveals fundamental truths about what makes great software.",
+        toc: ["Python's Rise to Dominance", "Key Features That Set Python Apart", "Python's Ecosystem in 2024", "Career Opportunities", "Python vs Other Languages", "Learning Python Today"],
+        comments: [
+            { name: "Umar Farooq", avatar: "U", color: "#4facfe", date: "Dec 14, 2024", text: "Python changed my career completely. Started learning 2 years ago, now I'm a data scientist. Couldn't agree more with this article!" },
+            { name: "Zainab Hussain", avatar: "Z", color: "#6c63ff", date: "Dec 15, 2024", text: "Great analysis. I would add that Python's community support is unmatched — there's literally a library for everything!" }
+        ],
+        content: `
+            <p>In the rapidly evolving world of technology, programming languages come and go. Yet Python — first released in 1991 by Guido van Rossum — has not only survived but thrived to become the most popular programming language on Earth in 2024, according to the TIOBE Index, Stack Overflow Developer Survey, and GitHub's annual report.</p>
+
+            <div class="highlight">"Python is not just a programming language — it's a philosophy. Readable code, simple syntax, and powerful libraries make it the Swiss Army knife of modern computing."</div>
+
+            <h2>Python's Rise to Dominance</h2>
+            <p>Python's journey from a niche scripting language to the world's most popular language is remarkable. In the late 1990s and 2000s, Java, C++, and Perl dominated. Python was considered a "glue language" — useful for connecting systems but not taken seriously for major projects.</p>
+            <p>Everything changed with the rise of <strong>data science and machine learning</strong> in the 2010s. Libraries like NumPy, Pandas, Scikit-learn, and later TensorFlow and PyTorch were built in Python, making it the language of the AI revolution. Once Python became the language of AI, its adoption exploded across every field.</p>
+
+            <h2>Key Features That Set Python Apart</h2>
+            <p>Python's dominance is no accident. Several core design principles make it exceptional:</p>
+            <ul>
+                <li><strong>Readability:</strong> Python reads almost like English. Code written in Python is dramatically more readable than equivalent code in Java or C++, reducing development time and bugs.</li>
+                <li><strong>Versatility:</strong> From web development (Django, Flask) to data science (Pandas, NumPy) to AI (TensorFlow, PyTorch) to automation — Python does it all.</li>
+                <li><strong>Massive Ecosystem:</strong> PyPI (Python Package Index) hosts over 450,000 packages. Whatever you need to build, someone has already created a library for it.</li>
+                <li><strong>Community:</strong> Over 15 million Python developers worldwide means abundant tutorials, forums, and support.</li>
+                <li><strong>Beginner-Friendly:</strong> Python's simple syntax means beginners can write useful programs within hours of starting, not weeks.</li>
+            </ul>
+
+            <h2>Python's Ecosystem in 2024</h2>
+            <p>The Python ecosystem in 2024 is richer than ever. Key areas where Python dominates include:</p>
+            <ul>
+                <li><strong>Artificial Intelligence & ML:</strong> PyTorch (used by Meta, Tesla, OpenAI) and TensorFlow remain the go-to frameworks for building neural networks.</li>
+                <li><strong>Data Science:</strong> Jupyter Notebooks, Pandas, Matplotlib, and Seaborn are standard tools in every data scientist's toolkit.</li>
+                <li><strong>Web Development:</strong> Django powers Instagram, Pinterest, and Disqus. FastAPI is becoming the standard for high-performance APIs.</li>
+                <li><strong>Automation:</strong> Python scripts automate everything from file management to web scraping to testing.</li>
+                <li><strong>Scientific Computing:</strong> NASA, CERN, and research institutions worldwide use Python for complex simulations and data analysis.</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>💼 Job Market Reality</h4>
+                <p>Python developer salaries average \$120,000-\$160,000 per year in the US. Data scientist roles (95% Python-based) are projected to grow 35% by 2032, making Python skills one of the highest-ROI investments you can make in your career today.</p>
+            </div>
+
+            <h2>Python vs Other Languages</h2>
+            <p>How does Python compare to its modern rivals?</p>
+            <ul>
+                <li><strong>Python vs JavaScript:</strong> JavaScript dominates front-end web development; Python dominates back-end, data science, and AI. Many developers learn both.</li>
+                <li><strong>Python vs Rust:</strong> Rust is faster and safer for systems programming, but Python's simplicity and ecosystem make it more productive for most tasks.</li>
+                <li><strong>Python vs R:</strong> Both are used in data science. Python's broader applicability gives it the edge for most professionals.</li>
+                <li><strong>Python vs Go:</strong> Go excels at high-performance microservices; Python excels at rapid development and AI workloads.</li>
+            </ul>
+
+            <h2>Learning Python Today</h2>
+            <p>If you haven't learned Python yet, there has never been a better time to start. Here's a roadmap:</p>
+            <ul>
+                <li><strong>Week 1-2:</strong> Learn syntax basics — variables, loops, functions, and data structures.</li>
+                <li><strong>Month 1:</strong> Build 5 small projects — calculator, to-do app, web scraper, file organizer, simple game.</li>
+                <li><strong>Month 2-3:</strong> Choose your specialization — web development, data science, or automation.</li>
+                <li><strong>Month 4-6:</strong> Work on a real project that solves a problem you care about.</li>
+                <li><strong>Month 7+:</strong> Contribute to open source, build a portfolio, start applying for jobs or freelance work.</li>
+            </ul>
+            <p>Resources? Start with Python.org's official tutorial, then move to "Automate the Boring Stuff with Python" (free online), and Kaggle for data science practice. The best part — it's all free.</p>
+        `
+    },
+    {
+        id: 2,
+        title: "Climate Change: Understanding the Science and What We Can Do About It",
+        category: "Science",
+        emoji: "🌍",
+        gradient: "linear-gradient(135deg,#43e97b,#38f9d7)",
+        date: "December 11, 2024",
+        readTime: "12 min read",
+        views: "4,102",
+        likes: 312,
+        tags: ["Climate", "Science", "Environment", "Sustainability"],
+        excerpt: "Climate change is the defining challenge of our generation. But what's actually happening to our planet, why is it happening, and what concrete actions can individuals and societies take to address it?",
+        toc: ["The Science of Climate Change", "Where We Stand in 2024", "Tipping Points We Must Avoid", "Individual Actions That Actually Matter", "Systemic Solutions", "Reasons for Hope"],
+        comments: [
+            { name: "Fatima Zahra", avatar: "F", color: "#43e97b", date: "Dec 12, 2024", text: "Thank you for presenting this so clearly. The tipping points section is sobering but necessary reading for everyone." },
+            { name: "Hassan Qureshi", avatar: "H", color: "#38f9d7", date: "Dec 13, 2024", text: "The section on individual actions is really practical. I've already switched to a plant-rich diet after reading this!" }
+        ],
+        content: `
+            <p>Climate change is not a future problem. It is a present reality reshaping our planet right now. In 2024, the evidence is overwhelming, the consequences are visible on every continent, and the window to prevent the worst outcomes is rapidly closing. Yet there is still hope — if we understand the science and act decisively.</p>
+
+            <div class="highlight">"We are the first generation to feel the full force of climate change and the last generation that can do something about it." — Barack Obama</div>
+
+            <h2>The Science of Climate Change</h2>
+            <p>Earth's climate is regulated by the greenhouse effect — a natural process where gases like carbon dioxide (CO2), methane (CH4), and water vapor trap heat from the sun in the atmosphere. Without this, Earth would be about -18°C, too cold for life as we know it.</p>
+            <p>The problem? Since the Industrial Revolution (around 1750), human activities — primarily burning fossil fuels, deforestation, and agriculture — have dramatically increased the concentration of greenhouse gases. Atmospheric CO2 has risen from 280 parts per million (ppm) pre-industrial to over <strong>422 ppm in 2024</strong> — the highest in at least 3 million years.</p>
+            <p>This enhanced greenhouse effect is trapping more heat, causing Earth's average temperature to rise. The planet has already warmed by approximately <strong>1.2°C</strong> above pre-industrial levels. This may sound small, but in climate terms, it's enormous — affecting weather patterns, sea levels, ice sheets, ocean chemistry, and biodiversity worldwide.</p>
+
+            <h2>Where We Stand in 2024</h2>
+            <p>The data paints a stark picture:</p>
+            <ul>
+                <li>🌡️ 2024 is on track to be the hottest year ever recorded — breaking the record set in 2023.</li>
+                <li>🌊 Global sea levels have risen 20cm since 1900 and are accelerating, threatening hundreds of millions of coastal residents.</li>
+                <li>🧊 Arctic sea ice extent hit record lows in 2024; the Arctic is warming 4 times faster than the global average.</li>
+                <li>🔥 Wildfires burned record areas in Canada, Australia, Greece, and Brazil in 2023-2024.</li>
+                <li>🐠 Coral bleaching events — triggered by ocean warming — threatened over 60% of the world's coral reefs in 2024.</li>
+                <li>💧 Extreme weather events (floods, droughts, hurricanes) have increased 5-fold in frequency since 1970.</li>
+            </ul>
+
+            <h2>Tipping Points We Must Avoid</h2>
+            <p>Scientists warn of climate "tipping points" — thresholds where change becomes self-reinforcing and potentially irreversible:</p>
+            <ul>
+                <li><strong>Greenland Ice Sheet Collapse:</strong> Could raise sea levels by 7 meters, potentially triggered at 1.5-2°C of warming.</li>
+                <li><strong>Amazon Dieback:</strong> 20% of the Amazon has already been deforested. Beyond 25%, the remaining forest may not generate enough rainfall to sustain itself, converting to savanna.</li>
+                <li><strong>Permafrost Thaw:</strong> Permafrost (frozen ground) stores twice as much carbon as is currently in the atmosphere. As it thaws, it releases CO2 and methane, accelerating warming further.</li>
+                <li><strong>West Antarctic Ice Sheet:</strong> Collapse could raise sea levels by 3-5 meters, threatening cities like Miami, Shanghai, Mumbai, and Jakarta.</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>🎯 The 1.5°C Target</h4>
+                <p>The Paris Agreement aims to limit warming to 1.5°C above pre-industrial levels. Current pledges put us on track for 2.7°C. Every fraction of a degree matters — at 2°C, extreme heat events become 14 times more frequent; coral reefs nearly disappear; 37% of the global population faces severe heat at least once every 5 years.</p>
+            </div>
+
+            <h2>Individual Actions That Actually Matter</h2>
+            <p>Individual action alone won't solve climate change — systemic change is essential — but individual choices do matter, both for direct impact and for driving cultural and political change:</p>
+            <ul>
+                <li><strong>Diet (highest impact):</strong> Shifting to a plant-rich diet can reduce your food carbon footprint by 73%. Beef is responsible for 60% of all food-related emissions.</li>
+                <li><strong>Transportation:</strong> Choosing an electric vehicle (or no car) over a gasoline car saves an average of 1.5 tonnes of CO2 per year.</li>
+                <li><strong>Flights:</strong> One transatlantic flight generates more CO2 than the average person in many developing nations produces in a year. Fly less, offset when you must.</li>
+                <li><strong>Home Energy:</strong> Switch to renewable electricity, improve insulation, replace gas heating with heat pumps.</li>
+                <li><strong>Consumption:</strong> Buy less, buy secondhand, repair instead of replace. Fast fashion alone is responsible for 10% of global carbon emissions.</li>
+                <li><strong>Voting & Advocacy:</strong> Perhaps most importantly — vote for climate-conscious leaders and support policies that drive systemic change.</li>
+            </ul>
+
+            <h2>Reasons for Hope</h2>
+            <p>Despite the severity of the crisis, there are genuine reasons for optimism:</p>
+            <ul>
+                <li>Solar power costs have fallen 89% in the last decade — it's now the cheapest electricity in history.</li>
+                <li>Electric vehicle sales surpassed 14 million in 2023, with prices approaching parity with gasoline cars.</li>
+                <li>Renewable energy accounted for 30% of global electricity in 2023, up from just 5% in 2000.</li>
+                <li>Carbon capture technologies, green hydrogen, and nuclear fusion are advancing rapidly.</li>
+                <li>Young people worldwide are driving unprecedented political pressure for climate action.</li>
+            </ul>
+            <p>The climate crisis is real, urgent, and serious. But it is not hopeless. Every degree of warming we prevent, every habitat we protect, every community we help adapt — these things matter. The choices we make in this decade will determine the world our children inherit.</p>
+        `
+    },
+    {
+        id: 3,
+        title: "10 Science-Backed Habits for a Healthier, Longer Life",
+        category: "Health",
+        emoji: "💪",
+        gradient: "linear-gradient(135deg,#f50057,#ff6b6b)",
+        date: "December 12, 2024",
+        readTime: "7 min read",
+        views: "6,789",
+        likes: 523,
+        tags: ["Health", "Wellness", "Habits", "Science", "Longevity"],
+        excerpt: "The longest-lived people on Earth share surprising habits. Modern science now confirms what they've known for generations. Here are 10 evidence-based habits that can genuinely add years — and quality — to your life.",
+        toc: ["The Blue Zones Insight", "Habit 1: Move Naturally", "Habit 2: Sleep 7-9 Hours", "Habit 3: Eat Plants First", "Habit 4: Manage Stress", "Habit 5: Strong Social Bonds", "Habits 6-10"],
+        comments: [
+            { name: "Mehreen Akhtar", avatar: "M", color: "#f50057", date: "Dec 13, 2024", text: "The sleep section really spoke to me. I've been neglecting sleep for years thinking I could get by on 5 hours. Time to change that!" },
+            { name: "Bilal Ahmed", avatar: "B", color: "#ff9800", date: "Dec 14, 2024", text: "Excellent article! Social connections as a health factor is so underrated. Research really does show it rivals smoking in impact." },
+            { name: "Nadia Saleem", avatar: "N", color: "#6c63ff", date: "Dec 15, 2024", text: "I've implemented 7 of these habits over the past 6 months. The difference in my energy levels is remarkable!" }
+        ],
+        content: `
+            <p>What if the secret to a long, healthy life wasn't a miracle drug, expensive supplement, or cutting-edge medical procedure — but simply a set of daily habits practiced consistently? Decades of research, including landmark studies of communities with the highest longevity rates on Earth, reveal that the path to a long, healthy life is simpler — and more achievable — than most people think.</p>
+
+            <div class="highlight">"The greatest wealth is health. And the greatest medicine is a healthy lifestyle practiced consistently, day after day." — Ancient wisdom, confirmed by modern science.</div>
+
+            <h2>The Blue Zones Insight</h2>
+            <p>Researcher Dan Buettner identified five regions of the world — <strong>Blue Zones</strong> — where people routinely live past 100 in good health: Sardinia (Italy), Okinawa (Japan), Nicoya (Costa Rica), Ikaria (Greece), and Loma Linda (California). Despite geographic and cultural differences, they share strikingly similar lifestyle patterns.</p>
+            <p>Modern science — from the Harvard Study of Adult Development (the world's longest study of human happiness and health) to research published in journals like The Lancet, JAMA, and Nature — has validated these patterns. Here's what the evidence tells us.</p>
+
+            <h2>Habit 1: Move Naturally and Consistently</h2>
+            <p>Centenarians in Blue Zones don't do CrossFit or run marathons. They walk, garden, cook, and move naturally throughout the day. Research shows that <strong>regular moderate physical activity</strong> — not extreme exercise — is the key to longevity.</p>
+            <p>The American Heart Association recommends 150 minutes of moderate aerobic activity per week. But even 30 minutes of daily walking reduces cardiovascular disease risk by 35%, type 2 diabetes risk by 40%, and all-cause mortality by 30%. Start where you are. Every step counts.</p>
+
+            <h2>Habit 2: Prioritize 7-9 Hours of Sleep</h2>
+            <p>Sleep is not laziness — it's a biological necessity as fundamental as food and water. During sleep, your brain consolidates memories, clears metabolic waste products (including amyloid plaques linked to Alzheimer's), repairs tissues, regulates hormones, and resets the immune system.</p>
+            <p>Chronic sleep deprivation (under 6 hours) is linked to: 48% increased risk of heart disease, significantly higher rates of obesity and type 2 diabetes, impaired immune function, increased cancer risk, and dramatically elevated risk of accidents. Prioritize sleep like your life depends on it — because it does.</p>
+
+            <h2>Habit 3: Eat Plants First</h2>
+            <p>Blue Zone diets are predominantly plant-based — not necessarily vegan, but plant-centered. Research consistently shows that diets rich in vegetables, fruits, legumes, whole grains, and nuts are associated with longer life and dramatically lower rates of chronic disease.</p>
+            <ul>
+                <li><strong>Mediterranean Diet:</strong> Associated with 20% lower cardiovascular mortality and significantly reduced dementia risk.</li>
+                <li><strong>Legumes:</strong> Regular consumption (4 servings/week) is associated with a 14% reduced mortality risk.</li>
+                <li><strong>Ultra-processed foods:</strong> Eating more than 4 servings daily is associated with 62% higher all-cause mortality. Avoid them.</li>
+            </ul>
+
+            <h2>Habit 4: Master Stress Management</h2>
+            <p>Chronic stress triggers a cascade of harmful physiological responses — elevated cortisol, inflammation, immune suppression, and telomere shortening (accelerated aging at the cellular level). Stress management isn't soft — it's medically essential.</p>
+            <p>Evidence-based stress reducers include: meditation (even 10 minutes daily reduces cortisol measurably), regular exercise, nature exposure, journaling, and deep breathing. Okinawans practice <strong>ikigai</strong> (reason for being); Sardinians have <strong>Cannonau wine and downtime</strong>; Seventh-day Adventists have the <strong>Sabbath</strong> — intentional daily decompression is universal among long-lived populations.</p>
+
+            <h2>Habit 5: Build and Maintain Strong Social Bonds</h2>
+            <p>Perhaps the most surprising finding from longevity research: <strong>social connection is as important to health as smoking cessation</strong>. Loneliness is associated with a 26% increased mortality risk — comparable to smoking 15 cigarettes per day.</p>
+            <p>The Harvard Study of Adult Development found that the quality of relationships at age 50 was the single strongest predictor of physical health at age 80 — more powerful than cholesterol levels, diet, or exercise. Invest in your relationships. They are literally keeping you alive.</p>
+
+            <div class="info-box">
+                <h4>🏆 Habits 6-10 at a Glance</h4>
+                <p><strong>6. Don't Smoke (or Quit Now):</strong> Smoking reduces life expectancy by 10 years on average. It's never too late to quit — benefits begin within 20 minutes.<br><br>
+                <strong>7. Moderate Alcohol or None:</strong> The healthiest amount of alcohol is zero. If you drink, limit to 1 drink/day maximum.<br><br>
+                <strong>8. Maintain a Healthy Weight:</strong> Obesity reduces life expectancy by 5-20 years. Even modest weight loss (5-10%) improves metabolic health dramatically.<br><br>
+                <strong>9. Never Stop Learning:</strong> Cognitive engagement — reading, puzzles, learning new skills — builds "cognitive reserve" that protects against dementia. Read daily.<br><br>
+                <strong>10. Have a Sense of Purpose:</strong> People with a strong sense of purpose live an average of 7 years longer. Know your <em>why</em>.</p>
+            </div>
+
+            <p>Here's the profound truth these habits reveal: health is not something that happens to you — it is something you practice, daily, through thousands of small choices. You don't need to be perfect. You need to be consistent. Start with one habit. Master it. Then add another. Your future self will thank you.</p>
+        `
+    },
+    {
+        id: 4,
+        title: "The Ultimate Guide to Solo Travel: How to Explore the World Safely and Cheaply",
+        category: "Travel",
+        emoji: "✈️",
+        gradient: "linear-gradient(135deg,#f093fb,#f5576c)",
+        date: "December 10, 2024",
+        readTime: "11 min read",
+        views: "4,567",
+        likes: 398,
+        tags: ["Travel", "Solo Travel", "Budget", "Adventure", "Safety"],
+        excerpt: "Solo travel is one of the most transformative experiences a person can have. This comprehensive guide covers everything from choosing your first destination to staying safe, making friends, and traveling on a shoestring budget.",
+        toc: ["Why Travel Solo?", "Choosing Your First Destination", "Essential Safety Tips", "Budgeting for Solo Travel", "Making Friends on the Road", "Packing Smart", "Top Solo Destinations 2024"],
+        comments: [
+            { name: "Rina Sharma", avatar: "R", color: "#f093fb", date: "Dec 11, 2024", text: "This is THE guide I needed before my first solo trip! The safety tips section is so thorough. Bookmarked forever." },
+            { name: "Carlos Mendez", avatar: "C", color: "#f5576c", date: "Dec 12, 2024", text: "Hostels really are the best way to meet people. Made friends from 20+ countries on my last trip. Incredible experience!" }
+        ],
+        content: `
+            <p>There is something almost magical about traveling alone. You wake up in a strange city with no agenda except your own curiosity. You eat where you want, linger in museums for as long as your heart desires, take detours down interesting alleys, and have conversations with strangers that sometimes last all night. Solo travel is one of the most profoundly educational and personally transformative experiences available to human beings — and it's more accessible than you think.</p>
+
+            <div class="highlight">"Travel far enough, you meet yourself." — David Mitchell, Cloud Atlas</div>
+
+            <h2>Why Travel Solo?</h2>
+            <p>Solo travel forces you to become entirely self-reliant in a way that nothing else can replicate. When you're lost in a city where no one speaks your language, you discover resourcefulness you didn't know you possessed. When you sit alone in a beautiful place and feel completely at peace with yourself, it's a kind of confidence that changes you forever.</p>
+            <p>Beyond personal growth, research consistently shows that travel — especially to unfamiliar cultures — increases empathy, creativity, cognitive flexibility, and cross-cultural intelligence. In a divided world, solo travelers are perhaps its most effective ambassadors.</p>
+
+            <h2>Choosing Your First Destination</h2>
+            <p>Your first solo trip should balance excitement with accessibility. For first-timers, consider:</p>
+            <ul>
+                <li><strong>English-friendly destinations:</strong> Portugal, Netherlands, Thailand, and most of Southeast Asia have high English proficiency.</li>
+                <li><strong>Strong backpacker infrastructure:</strong> Countries with established hostel networks make it easy to meet other travelers and get advice.</li>
+                <li><strong>Low-risk safety profiles:</strong> Portugal, Japan, New Zealand, Slovenia, and Iceland consistently rank as the world's safest countries for tourists.</li>
+                <li><strong>Budget-friendly:</strong> Southeast Asia (Vietnam, Thailand, Cambodia), Eastern Europe (Poland, Hungary, Czech Republic), and Georgia offer incredible experiences at low cost.</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>🌏 Best First Solo Destinations by Budget</h4>
+                <p><strong>Budget (\$30-50/day):</strong> Vietnam, Thailand, Nepal, Morocco, Colombia, Georgia<br>
+                <strong>Mid-range (\$80-120/day):</strong> Portugal, Spain, Mexico, Bali, Turkey<br>
+                <strong>Higher (\$150+/day):</strong> Japan, New Zealand, Scandinavia, Switzerland</p>
+            </div>
+
+            <h2>Essential Safety Tips</h2>
+            <p>Safety is a concern for every solo traveler, especially first-timers. Here's how to stay safe without limiting your adventures:</p>
+            <ul>
+                <li><strong>Research before you go:</strong> Check your government's travel advisories. Read recent traveler experiences on forums like Lonely Planet's Thorn Tree or r/solotravel.</li>
+                <li><strong>Share your itinerary:</strong> Always tell someone at home where you're going and check in regularly.</li>
+                <li><strong>Secure your documents:</strong> Keep digital copies of your passport, visa, and travel insurance in email and cloud storage. Carry a photocopy, not the original.</li>
+                <li><strong>Trust your gut:</strong> If a situation, person, or neighborhood feels wrong — leave. Your instincts are a powerful safety tool.</li>
+                <li><strong>Buy travel insurance:</strong> This is non-negotiable. Medical evacuation from Southeast Asia can cost \$50,000+. Insurance typically costs \$50-100 for a month.</li>
+                <li><strong>Stay connected:</strong> Get a local SIM or international data plan. Having maps and translation apps available is a safety essential.</li>
+                <li><strong>Don't flash wealth:</strong> Keep expensive cameras, jewelry, and gadgets discreet in crowded areas.</li>
+            </ul>
+
+            <h2>Budgeting for Solo Travel</h2>
+            <p>Solo travel does cost more per person than group travel (no room sharing), but it's far more affordable than most people assume. In Southeast Asia, you can travel comfortably on \$40-60 per day including accommodation, food, and transport. In Europe, budget \$80-100 per day for an excellent experience.</p>
+            <ul>
+                <li><strong>Accommodation:</strong> Hostels (\$8-20/night) offer both savings and community. Apps like Hostelworld and Booking.com make finding them easy.</li>
+                <li><strong>Flights:</strong> Use Google Flights, Skyscanner, and set price alerts. Being flexible on dates can save 40-60%.</li>
+                <li><strong>Food:</strong> Eat where locals eat. Street food in Asia is often safer and more delicious than tourist restaurants, at 1/5 the price.</li>
+                <li><strong>Transport:</strong> Trains and buses beat taxis. Walking beats everything — and you discover things no tourist bus ever shows you.</li>
+            </ul>
+
+            <h2>Making Friends on the Road</h2>
+            <p>Loneliness is the #1 fear of first-time solo travelers. Here's the secret: you will never be lonely if you don't want to be. Other solo travelers are literally everywhere, all equally hoping to connect.</p>
+            <ul>
+                <li>Stay in social hostels — the common room is your living room</li>
+                <li>Join free walking tours in every city you visit</li>
+                <li>Use apps like Meetup, Couchsurfing Meetups, or Bumble BFF</li>
+                <li>Take cooking classes, surfing lessons, or language classes — instant shared experiences</li>
+                <li>Sit at the bar in restaurants rather than a table — conversations happen naturally</li>
+            </ul>
+
+            <p>Solo travel will surprise you in the best possible ways. The person who returns home will not be the same person who left. Pack light, stay curious, say yes to unexpected invitations, and remember: the biggest risk in solo travel is never going at all.</p>
+        `
+    },
+    {
+        id: 5,
+        title: "How to Build Wealth from Scratch: A Beginner's Complete Investment Guide",
+        category: "Finance",
+        emoji: "💰",
+        gradient: "linear-gradient(135deg,#ff9800,#f50057)",
+        date: "December 10, 2024",
+        readTime: "9 min read",
+        views: "7,234",
+        likes: 612,
+        tags: ["Finance", "Investing", "Wealth", "Money", "Personal Finance"],
+        excerpt: "Financial freedom is not reserved for the already wealthy. With the right knowledge, habits, and starting as early as possible, anyone can build lasting wealth. Here's the complete beginner's guide to investing and financial independence.",
+        toc: ["The Wealth-Building Mindset", "Step 1: Emergency Fund", "Step 2: Eliminate High-Interest Debt", "Step 3: Invest in Index Funds", "The Power of Compound Interest", "Diversification Strategy", "Common Mistakes to Avoid"],
+        comments: [
+            { name: "Tariq Mahmood", avatar: "T", color: "#ff9800", date: "Dec 11, 2024", text: "The compound interest examples are mind-blowing. Starting my index fund investments this week. Thank you, Inam!" },
+            { name: "Sana Baig", avatar: "S", color: "#f50057", date: "Dec 12, 2024", text: "I wish I had read this 10 years ago. The emergency fund advice alone is worth everything. Clear and actionable content." },
+            { name: "Kamran Ali", avatar: "K", color: "#6c63ff", date: "Dec 13, 2024", text: "Finally an investing guide that doesn't feel like it's trying to sell me something. Just honest, straightforward advice. Subscribed!" }
+        ],
+        content: `
+            <p>Building wealth is not about earning a high salary. It's about what you do with what you earn. History is full of high-earning professionals who retire broke, and ordinary salary earners who quietly build multi-million dollar net worths through consistent, disciplined habits applied over decades. The principles are simple. The execution requires discipline. The results are life-changing.</p>
+
+            <div class="highlight">"The stock market is a device for transferring money from the impatient to the patient." — Warren Buffett</div>
+
+            <h2>The Wealth-Building Mindset</h2>
+            <p>Before we discuss any financial strategy, we need to address mindset — because it determines everything else. Most people think about money in terms of what they can spend. Wealthy people think about money in terms of what it can generate.</p>
+            <p>The core shift: every rupee/dollar you spend today is not just its face value — it's the <strong>future value</strong> that money could have become if invested. A ₹10,000 expense today is actually a ₹100,000+ expense when you consider what it could have grown to over 30 years. This doesn't mean living miserably — it means being intentional about where your money goes.</p>
+
+            <h2>Step 1: Build Your Emergency Fund First</h2>
+            <p>Before investing a single rupee, build an emergency fund of 3-6 months of living expenses in a high-yield savings account. This is non-negotiable.</p>
+            <p>Without an emergency fund, any unexpected expense — medical bill, car repair, job loss — forces you to liquidate investments at potentially the worst time, or take on high-interest debt. Your emergency fund is the foundation that makes all other wealth-building possible.</p>
+
+            <h2>Step 2: Eliminate High-Interest Debt</h2>
+            <p>If you have credit card debt or other high-interest loans (above 7-8%), eliminating this debt is your best investment — guaranteed return equal to the interest rate you're paying.</p>
+            <ul>
+                <li><strong>Avalanche Method:</strong> Pay minimum on all debts, throw every extra dollar at the highest-interest debt first. Mathematically optimal.</li>
+                <li><strong>Snowball Method:</strong> Pay minimum on all, attack the smallest balance first. Psychologically motivating — quick wins build momentum.</li>
+            </ul>
+            <p>Low-interest debt (mortgage, student loans below 5%) can generally be maintained while investing — the expected market returns exceed the interest cost.</p>
+
+            <h2>Step 3: Invest in Low-Cost Index Funds</h2>
+            <p>This is where the magic happens. Index funds are investment funds that track a market index (like the S&P 500 — America's 500 largest companies). They offer:</p>
+            <ul>
+                <li><strong>Instant diversification:</strong> One fund = ownership in hundreds of companies</li>
+                <li><strong>Low costs:</strong> Expense ratios as low as 0.03% vs 1-2% for actively managed funds</li>
+                <li><strong>Proven performance:</strong> Over any 20-year period in history, the S&P 500 has generated positive returns. Average annual return: ~10% over the last century.</li>
+                <li><strong>Simplicity:</strong> Set up automatic monthly investments and forget it. No stock-picking required.</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>💰 The Power of Starting Early: Real Numbers</h4>
+                <p><strong>Investor A</strong> invests \$5,000/year from age 25 to 35 (10 years, \$50,000 total), then stops. By 65: <strong>\$602,070</strong><br><br>
+                <strong>Investor B</strong> invests \$5,000/year from age 35 to 65 (30 years, \$150,000 total). By 65: <strong>\$540,741</strong><br><br>
+                Investor A invested 3x LESS money but ended up with MORE — purely because of starting 10 years earlier. Time is the most powerful force in investing. Start now.</p>
+            </div>
+
+            <h2>The Miracle of Compound Interest</h2>
+            <p>Albert Einstein reportedly called compound interest "the eighth wonder of the world." Compound interest means your returns earn returns. The longer your money is invested, the more exponential this effect becomes.</p>
+            <p>Invest \$300/month starting at age 25, earning 8% average annual returns. By 65: <strong>\$1,000,000+</strong>. That same \$300/month starting at 35: approximately \$440,000. The 10-year delay cuts your retirement wealth by more than half. This is why starting early — even with small amounts — is far more important than waiting to invest larger amounts.</p>
+
+            <h2>Diversification: Don't Put All Eggs in One Basket</h2>
+            <p>A simple, evidence-based portfolio for most investors:</p>
+            <ul>
+                <li><strong>60-70%:</strong> Broad stock market index fund (e.g., total world or S&P 500)</li>
+                <li><strong>20-30%:</strong> International stocks index fund</li>
+                <li><strong>10-20%:</strong> Bond index fund (for stability)</li>
+            </ul>
+            <p>As you age, gradually shift more toward bonds. At 30: maybe 10% bonds. At 60: maybe 40% bonds. This is the classic "age in bonds" rule.</p>
+
+            <h2>Common Mistakes to Avoid</h2>
+            <ul>
+                <li><strong>Timing the market:</strong> "Time in the market beats timing the market" is not just a cliché — it's mathematically provable. Invest consistently regardless of market conditions.</li>
+                <li><strong>Checking your portfolio daily:</strong> Markets fluctuate constantly. Check quarterly at most. Emotional reactions to short-term volatility destroy long-term returns.</li>
+                <li><strong>Chasing hot stocks/crypto:</strong> For every Bitcoin millionaire story, there are thousands of untold loss stories. Your retirement savings are not gambling chips.</li>
+                <li><strong>Not investing because you "don't have enough":</strong> Start with whatever you have — \$50/month is infinitely better than \$0/month.</li>
+                <li><strong>Ignoring tax-advantaged accounts:</strong> Use retirement accounts (401k, IRA, or their local equivalents) to the maximum possible. The tax savings alone can add 20-30% to your long-term returns.</li>
+            </ul>
+
+            <p>The path to financial freedom is straightforward, but not easy. It requires patience, consistency, and the discipline to delay gratification today for dramatically better options tomorrow. Start where you are. Use what you have. The best day to start investing was 20 years ago. The second-best day is today.</p>
+        `
+    },
+    {
+        id: 6,
+        title: "The Psychology of Happiness: What Science Says About Living a Fulfilling Life",
+        category: "Psychology",
+        emoji: "🧠",
+        gradient: "linear-gradient(135deg,#a18cd1,#fbc2eb)",
+        date: "December 9, 2024",
+        readTime: "8 min read",
+        views: "5,123",
+        likes: 445,
+        tags: ["Psychology", "Happiness", "Mental Health", "Mindset", "Wellbeing"],
+        excerpt: "Happiness is not a destination or a personality trait you're born with. Modern psychology and neuroscience have mapped the pathways to genuine, lasting happiness — and the findings will surprise you.",
+        toc: ["What is Happiness?", "The Hedonic Treadmill", "What Actually Makes People Happy", "The Gratitude Effect", "Flow State", "Meaning vs Pleasure", "Practical Exercises"],
+        comments: [
+            { name: "Aisha Qureshi", avatar: "A", color: "#a18cd1", date: "Dec 10, 2024", text: "The hedonic adaptation concept finally explained why buying things never makes me happy for long. This article is genuinely life-changing." },
+            { name: "Imran Khan", avatar: "I", color: "#6c63ff", date: "Dec 11, 2024", text: "The distinction between meaning and pleasure is so important. Started volunteering last month and it's the happiest I've felt in years." }
+        ],
+        content: `
+            <p>Ask someone what they want most from life, and after health for their family and financial security, almost everyone says the same thing: happiness. Yet happiness remains one of the most misunderstood concepts in human experience. We pursue it relentlessly through achievements, possessions, relationships, and experiences — yet it often eludes us. Modern psychology and neuroscience have spent decades investigating why — and the findings are both humbling and liberating.</p>
+
+            <div class="highlight">"Happiness is not something ready-made. It comes from your own actions." — Dalai Lama</div>
+
+            <h2>What is Happiness?</h2>
+            <p>Psychologists distinguish between two types of happiness:</p>
+            <ul>
+                <li><strong>Hedonic happiness:</strong> Pleasure, positive emotions, absence of pain. Feeling good right now.</li>
+                <li><strong>Eudaimonic happiness:</strong> Meaning, purpose, authenticity, growth. Flourishing as a human being.</li>
+            </ul>
+            <p>Research consistently shows that <strong>eudaimonic happiness</strong> is more stable, more deeply satisfying, and more health-promoting than hedonic happiness. People who pursue pleasure primarily report lower wellbeing than those who pursue meaning — even if the pleasure-seekers feel better moment to moment.</p>
+
+            <h2>The Hedonic Treadmill: Why "More" Never Satisfies</h2>
+            <p>One of psychology's most important discoveries is <strong>hedonic adaptation</strong> — the human tendency to return to a baseline level of happiness after positive or negative events. Won the lottery? After a year, most lottery winners are no happier than before. Got a new car, house, or promotion? The excitement fades within weeks or months, and you're back to your baseline.</p>
+            <p>This explains why the relentless pursuit of more — more money, more possessions, more achievements — consistently fails to deliver lasting happiness. We're running on a treadmill, working harder and harder but going nowhere in terms of wellbeing.</p>
+
+            <h2>What Actually Makes People Happy?</h2>
+            <p>The Harvard Study of Adult Development, following 724 men for 80+ years (the longest study of human happiness in history), found that <strong>the single most consistent predictor of happiness and health is the quality of relationships</strong> — not wealth, fame, or achievement.</p>
+            <p>Comprehensive meta-analyses confirm the key drivers of lasting happiness:</p>
+            <ul>
+                <li><strong>Strong social connections:</strong> The #1 factor. Loneliness is as harmful as smoking 15 cigarettes daily.</li>
+                <li><strong>Autonomy:</strong> Feeling in control of your own life and choices.</li>
+                <li><strong>Competence:</strong> Getting better at things that matter to you.</li>
+                <li><strong>Meaning and purpose:</strong> Feeling that your life contributes to something larger than yourself.</li>
+                <li><strong>Gratitude practice:</strong> Deliberately noticing and appreciating the good already present in your life.</li>
+                <li><strong>Giving:</strong> Research consistently shows that spending money or time on others produces more happiness than spending it on yourself.</li>
+            </ul>
+
+            <h2>The Gratitude Effect</h2>
+            <p>Gratitude is perhaps the most well-researched happiness intervention in psychology. Studies by Dr. Robert Emmons at UC Davis show that people who regularly write gratitude journals report:</p>
+            <ul>
+                <li>25% higher life satisfaction</li>
+                <li>Stronger immune systems</li>
+                <li>Lower rates of depression and anxiety</li>
+                <li>More optimism and positive emotions</li>
+                <li>Better and longer sleep</li>
+            </ul>
+            <p>The mechanism: gratitude interrupts the negativity bias — the brain's evolutionary tendency to focus more heavily on threats and problems than on positive experiences. Deliberately noticing the good rewires neural pathways toward positivity over time.</p>
+
+            <h2>Flow: The Secret to Happiness in Work</h2>
+            <p>Psychologist Mihaly Csikszentmihalyi's research on "<strong>flow</strong>" — the state of complete absorption in a challenging but manageable task — reveals that people are often happiest not when relaxing, but when fully engaged in meaningful, appropriately challenging work.</p>
+            <p>Flow occurs when skill level and challenge level are both high and well-matched. Too easy: boredom. Too hard: anxiety. Just right: flow — and in flow, people report feeling more creative, more capable, and more alive than at almost any other time.</p>
+
+            <div class="info-box">
+                <h4>🎯 7 Practical Exercises for Greater Happiness</h4>
+                <p>1. <strong>Three Good Things:</strong> Every evening, write 3 specific things that went well and why.<br>
+                2. <strong>Gratitude Letter:</strong> Write a detailed letter of gratitude to someone who impacted your life; read it to them in person.<br>
+                3. <strong>Savoring:</strong> Slow down and fully experience positive moments instead of rushing past them.<br>
+                4. <strong>Acts of Kindness:</strong> Do 5 acts of kindness in one day — research shows this produces lasting happiness boosts.<br>
+                5. <strong>Social Investment:</strong> Schedule one meaningful social interaction per day — coffee, a walk, a call.<br>
+                6. <strong>Mindful Spending:</strong> Spend money on experiences, not things. On others, not just yourself.<br>
+                7. <strong>Find Your Flow:</strong> Identify activities where you lose track of time and schedule more of them.</p>
+            </div>
+
+            <h2>Meaning vs Pleasure: The Crucial Distinction</h2>
+            <p>Dr. Martin Seligman, father of Positive Psychology, distinguishes between the <em>Pleasant Life</em> (maximizing positive emotions), the <em>Good Life</em> (flow and engagement), and the <em>Meaningful Life</em> (using your strengths to serve something larger than yourself).</p>
+            <p>His research shows the Meaningful Life produces the deepest and most lasting satisfaction. Parenting is a perfect example — parents report lower moment-to-moment happiness than non-parents, yet report their lives as more meaningful, more worthwhile, and ultimately more satisfying.</p>
+            <p>The practical implication: pursue meaning, not just pleasure. Volunteer. Mentor someone. Create something. Build something that will outlast you. Contribute to your community. These activities feel less fun in the moment than watching Netflix, but they build the kind of happiness that actually lasts.</p>
+        `
+    },
+    {
+        id: 7,
+        title: "Southeast Asia on \$40 a Day: The Ultimate Budget Travel Guide",
+        category: "Travel",
+        emoji: "🌏",
+        gradient: "linear-gradient(135deg,#667eea,#764ba2)",
+        date: "December 8, 2024",
+        readTime: "10 min read",
+        views: "3,456",
+        likes: 289,
+        tags: ["Travel", "Budget", "Southeast Asia", "Backpacking", "Adventure"],
+        excerpt: "Southeast Asia remains one of the world's greatest travel values — rich history, stunning landscapes, incredible food, and warm cultures, all for a fraction of what travel costs elsewhere. Here's how to do it right.",
+        toc: ["Why Southeast Asia?", "The 5 Essential Countries", "Where to Sleep", "What to Eat", "Getting Around", "Month-by-Month Budget Breakdown", "Essential Apps"],
+        comments: [
+            { name: "James Wilson", avatar: "J", color: "#667eea", date: "Dec 9, 2024", text: "Spent 3 months in Southeast Asia last year on exactly this budget. The street food section is spot on — local markets are both the cheapest and best food option!" },
+            { name: "Priya Nair", avatar: "P", color: "#764ba2", date: "Dec 10, 2024", text: "The Chiang Mai section is so accurate! Best value city in the world in my opinion. Cafe culture + mountains + temples = perfect." }
+        ],
+        content: `
+            <p>Southeast Asia has earned its reputation as the world's premier budget travel destination — and it deserves it. For \$30-50 per day, you can sleep in comfortable accommodation, eat extraordinary food three times daily, visit magnificent temples and historical sites, take day trips to islands and mountains, and still have money left for occasional splurges. This is a guide built on real experience, designed to help you experience the best of the region without breaking the bank.</p>
+
+            <div class="highlight">"Southeast Asia doesn't just offer good value — it offers a reminder that the richest experiences in life cost very little money at all."</div>
+
+            <h2>Why Southeast Asia?</h2>
+            <p>Southeast Asia — encompassing Thailand, Vietnam, Cambodia, Laos, Myanmar, Indonesia, Malaysia, Philippines, and more — offers a convergence of factors that make it uniquely suited to budget travelers:</p>
+            <ul>
+                <li>Strong backpacker infrastructure built over 50+ years</li>
+                <li>Tropical climate with year-round warm temperatures</li>
+                <li>Extraordinary diversity — jungle, beach, mountains, ancient ruins, modern cities</li>
+                <li>Rich, distinct cultures packed into a geographically compact region</li>
+                <li>Some of the world's best street food at \$1-3 per meal</li>
+                <li>English widely spoken in tourist areas</li>
+                <li>Generally very safe for travelers with basic precautions</li>
+            </ul>
+
+            <h2>The 5 Essential Countries and What to Expect</h2>
+            <ul>
+                <li><strong>Thailand (\$35-50/day):</strong> The most developed infrastructure. Bangkok for culture and nightlife; Chiang Mai for temples, food, and relaxed pace; southern islands for beaches. Slightly more expensive than neighbors but worth it.</li>
+                <li><strong>Vietnam (\$25-40/day):</strong> One of the best value destinations on Earth. Extraordinary food, dramatic scenery (Ha Long Bay, Sapa, Hoi An), and incredibly welcoming people. Travel north to south or vice versa along the coast.</li>
+                <li><strong>Cambodia (\$25-35/day):</strong> Home to Angkor Wat — one of humanity's greatest architectural achievements. Phnom Penh's history is sobering but important. Generally a bit cheaper than Thailand.</li>
+                <li><strong>Indonesia - Bali (\$30-60/day):</strong> A world unto itself. From the terraced rice fields of Ubud to the surf beaches of Canggu and the temples of Uluwatu. Slightly pricier but offers exceptional quality of life.</li>
+                <li><strong>Philippines (\$30-45/day):</strong> Outstanding beaches (Palawan, Boracay, Siargao), English widely spoken, friendly locals. Island hopping is the main activity.</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>💰 Realistic Daily Budget Breakdown (Thailand example)</h4>
+                <p><strong>Accommodation:</strong> \$8-15 (hostel dorm to private room)<br>
+                <strong>Food:</strong> \$8-12 (3 meals from street stalls/local restaurants)<br>
+                <strong>Transport:</strong> \$3-5 (songthaew, tuk tuk, local buses)<br>
+                <strong>Activities:</strong> \$5-10 (temple entry, cooking class, day trip)<br>
+                <strong>Total:</strong> \$24-42/day — very comfortably</p>
+            </div>
+
+            <h2>Where to Sleep: Hostels Are Your Best Friend</h2>
+            <p>Hostels in Southeast Asia have evolved dramatically from their stereotype. Today's hostels are often beautifully designed, social, and impeccably clean — some have rooftop bars, swimming pools, and cinema rooms. And they cost \$6-15/night for a dorm bed.</p>
+            <p>Booking tips: Check Hostelworld reviews carefully — sort by "most reviewed" for reliability. Book famous hostels (like Onederland Pai or Lub d Bangkok) at least a week ahead in high season (November-February). Private rooms in guesthouses often rival mid-range hotels for \$15-25/night.</p>
+
+            <h2>What to Eat (And How Not to Overpay)</h2>
+            <p>This is where Southeast Asia truly shines. The food culture is extraordinary — and eating where locals eat means paying local prices:</p>
+            <ul>
+                <li><strong>Thailand:</strong> Pad thai from street carts (\$1-2), mango sticky rice (\$1), green curry with rice (\$1.50-2.50)</li>
+                <li><strong>Vietnam:</strong> Pho soup (\$1-2), banh mi sandwich (\$0.50-1.50), fresh spring rolls (\$1-2)</li>
+                <li><strong>Indonesia:</strong> Nasi goreng (\$1-2), satay skewers (\$1-3), gado-gado (\$1.50-2)</li>
+            </ul>
+            <p>Rule: if the menu is only in English and has photos, you're in a tourist trap. Find the place that's full of locals with a menu you can barely read — that's where the best food is.</p>
+
+            <h2>Getting Around</h2>
+            <p>Transportation within Southeast Asia is cheap and often an adventure in itself:</p>
+            <ul>
+                <li><strong>Overnight buses/trains:</strong> Save a night's accommodation while traveling. \$10-25 per journey in Thailand, Vietnam.</li>
+                <li><strong>Budget airlines:</strong> AirAsia, Vietjet, and Cebu Pacific connect the region cheaply. Book 2-3 weeks ahead for \$20-50 flights.</li>
+                <li><strong>Motorbike rental:</strong> \$5-10/day in most countries. Transforms your mobility. Wear a helmet.</li>
+                <li><strong>Grab app:</strong> Southeast Asia's Uber equivalent. Use instead of negotiating with taxi drivers.</li>
+            </ul>
+
+            <p>Southeast Asia will spoil you. The food, the warmth of the people, the sheer density of extraordinary experiences within a small area — nowhere else on Earth offers this combination at this price. Go. Go soon. Go for longer than you planned. You'll understand everything once you're there.</p>
+        `
+    },
+    {
+        id: 8,
+        title: "The Gut-Brain Connection: How Your Digestive Health Affects Your Mind",
+        category: "Health",
+        emoji: "🦠",
+        gradient: "linear-gradient(135deg,#11998e,#38ef7d)",
+        date: "December 7, 2024",
+        readTime: "9 min read",
+        views: "4,321",
+        likes: 367,
+        tags: ["Health", "Gut Health", "Brain", "Science", "Nutrition"],
+        excerpt: "Scientists have discovered a remarkable two-way communication system between your gut and brain. This 'second brain' in your belly may be influencing your mood, anxiety, and even your decisions more than you realize.",
+        toc: ["Your Second Brain", "The Gut-Brain Axis", "How Gut Health Affects Mood", "The Microbiome", "Foods That Heal Your Gut", "The Depression Connection", "Practical Steps"],
+        comments: [
+            { name: "Dr. Maria Chen", avatar: "D", color: "#11998e", date: "Dec 8, 2024", text: "As a physician, I'm so glad this topic is getting mainstream attention. The gut-brain axis is genuinely revolutionary science that will reshape psychiatry." },
+            { name: "Rashid Iqbal", avatar: "R", color: "#38ef7d", date: "Dec 9, 2024", text: "Started eating more fermented foods 3 months ago. My anxiety has reduced noticeably. Coincidence? Maybe not, after reading this!" }
+        ],
+        content: `
+            <p>For centuries, we've treated the brain as the all-powerful master of the body, and the gut as nothing more than a sophisticated food-processing tube. Modern neuroscience has overturned this assumption in one of the most surprising and exciting discoveries in recent medical history: your gut contains over 500 million neurons — more than your spinal cord — and communicates constantly with your brain in ways that profoundly influence your mood, emotions, mental health, and cognition.</p>
+
+            <div class="highlight">"The gut is not just where we digest food — it's where we process our experience of the world. The second brain is not a metaphor. It is biology." — Dr. Michael Gershon, Columbia University</div>
+
+            <h2>Your Second Brain</h2>
+            <p>The Enteric Nervous System (ENS) — the network of neurons lining your gastrointestinal tract — is so complex and independent that neuroscientists call it "the second brain." It can operate completely independently of the central nervous system, regulating digestion without any instructions from the brain upstairs.</p>
+            <p>More remarkably: 90% of the signals traveling along the vagus nerve (the superhighway connecting brain and gut) travel <strong>from gut to brain</strong>, not the other way around. Your gut is not just receiving instructions — it's largely giving them.</p>
+
+            <h2>The Gut-Brain Axis</h2>
+            <p>The gut-brain axis is a bidirectional communication network involving:</p>
+            <ul>
+                <li><strong>Neural pathways:</strong> The vagus nerve (the direct gut-brain neural highway)</li>
+                <li><strong>Hormonal signaling:</strong> Gut hormones like ghrelin, peptide YY, and GLP-1 that regulate appetite, metabolism, and mood</li>
+                <li><strong>Immune system:</strong> 70% of the immune system is located in the gut; immune cells communicate directly with the brain</li>
+                <li><strong>The microbiome:</strong> 38 trillion bacteria that produce neurotransmitters, vitamins, and metabolites that directly influence brain function</li>
+            </ul>
+
+            <h2>How Gut Health Affects Your Mood</h2>
+            <p>Here's where things get truly astonishing: approximately <strong>95% of your body's serotonin</strong> — the neurotransmitter most associated with happiness and emotional wellbeing — is produced in your gut, not your brain. GABA, dopamine, and other key brain chemicals are also produced or regulated by the gut microbiome.</p>
+            <p>When your gut bacteria are disrupted (dysbiosis), serotonin production can be impaired. This may explain why gut problems and mood disorders so frequently co-occur, and why people with irritable bowel syndrome (IBS) have dramatically higher rates of depression and anxiety than the general population.</p>
+
+            <h2>The Microbiome: Your Inner Ecosystem</h2>
+            <p>You are not alone. Your gut hosts approximately 38 trillion bacteria representing over 1,000 different species — a unique ecosystem as personal as your fingerprint. This microbiome:</p>
+            <ul>
+                <li>Produces B vitamins and vitamin K that your body cannot make alone</li>
+                <li>Digests fiber into short-chain fatty acids that fuel gut cells and reduce inflammation</li>
+                <li>Trains and modulates your immune system</li>
+                <li>Produces neurotransmitters including serotonin, GABA, and dopamine</li>
+                <li>Influences your metabolism, weight, and food cravings</li>
+                <li>May even influence your social behavior and anxiety levels</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>🔬 Fascinating Research Finding</h4>
+                <p>Studies in germ-free mice (raised with no gut bacteria) show dramatically different behavior than normal mice — higher anxiety, altered stress responses, and impaired social behavior. When gut bacteria from bold mice were transplanted to anxious mice, the anxious mice became less anxious. The implications for human mental health are profound and are driving a new field: psychobiotics.</p>
+            </div>
+
+            <h2>Foods That Heal and Harm Your Gut</h2>
+            <p><strong>Gut-healing foods to embrace:</strong></p>
+            <ul>
+                <li>Fermented foods: yogurt, kefir, kimchi, sauerkraut, miso (provide beneficial bacteria)</li>
+                <li>High-fiber foods: vegetables, fruits, legumes, whole grains (feed beneficial bacteria)</li>
+                <li>Polyphenol-rich foods: berries, dark chocolate, olive oil, green tea (prebiotic and anti-inflammatory)</li>
+                <li>Bone broth: contains collagen and glutamine that heal the gut lining</li>
+            </ul>
+            <p><strong>Gut-disrupting foods to minimize:</strong></p>
+            <ul>
+                <li>Ultra-processed foods (disrupt microbiome diversity)</li>
+                <li>Artificial sweeteners (negatively alter gut bacteria)</li>
+                <li>Excess alcohol (increases gut permeability — "leaky gut")</li>
+                <li>Overuse of antibiotics (kills beneficial bacteria indiscriminately)</li>
+            </ul>
+
+            <h2>Practical Steps to Improve Your Gut Health</h2>
+            <ul>
+                <li>Eat 30+ different plant foods per week (diversity feeds a diverse microbiome)</li>
+                <li>Include fermented foods daily</li>
+                <li>Minimize ultra-processed foods</li>
+                <li>Exercise regularly (directly benefits microbiome diversity)</li>
+                <li>Manage stress (chronic stress disrupts gut bacteria and increases gut permeability)</li>
+                <li>Sleep 7-9 hours (the microbiome follows circadian rhythms)</li>
+                <li>Spend time in nature (exposure to environmental microbes increases diversity)</li>
+            </ul>
+            <p>The gut-brain connection is not fringe science anymore. It's at the frontier of neuroscience, psychiatry, and immunology. Taking care of your gut is taking care of your mind — and that changes everything about how we should think about mental health treatment and prevention.</p>
+        `
+    },
+    {
+        id: 9,
+        title: "Mastering Personal Productivity: The Systems That Elite Performers Use",
+        category: "Lifestyle",
+        emoji: "⚡",
+        gradient: "linear-gradient(135deg,#f7971e,#ffd200)",
+        date: "December 6, 2024",
+        readTime: "8 min read",
+        views: "5,678",
+        likes: 489,
+        tags: ["Productivity", "Lifestyle", "Focus", "Habits", "Success"],
+        excerpt: "The world's most productive people don't work harder — they work smarter. These evidence-backed systems and strategies will help you accomplish more of what matters while working fewer hours.",
+        toc: ["The Productivity Paradox", "Deep Work vs Shallow Work", "Time Blocking", "The Power of No", "Energy Management", "The Weekly Review", "Tools That Actually Help"],
+        comments: [
+            { name: "Yasir Ahmed", avatar: "Y", color: "#f7971e", date: "Dec 7, 2024", text: "Time blocking changed my life. I've accomplished more in the last month than in the previous 6. Can't believe I didn't know about this sooner!" },
+            { name: "Hina Baig", avatar: "H", color: "#ffd200", date: "Dec 8, 2024", text: "The energy management section is genius. Working with your natural energy rhythms rather than against them is a game changer." }
+        ],
+        content: `
+            <p>We live in the most distracted period in human history. Smartphones, social media, constant notifications, open-plan offices, and a culture that equates busyness with importance have conspired to make sustained, focused, high-quality work nearly impossible for most people. Yet some individuals — despite facing the same distractions — accomplish extraordinary things. What do they know that most people don't?</p>
+
+            <div class="highlight">"It's not enough to be busy — so are the ants. The question is: what are we busy about?" — Henry David Thoreau</div>
+
+            <h2>The Productivity Paradox</h2>
+            <p>Here's a counterintuitive truth: most "productivity" advice makes you more busy, not more productive. There's a crucial difference. Busy means doing lots of things. Productive means moving meaningfully toward your most important goals.</p>
+            <p>Research by Dr. Erin Reid at Boston University found that managers could not tell the difference between employees who actually worked 80 hours per week and those who merely pretended to. Hours worked correlates weakly with value created. Output quality, not input hours, is what matters — yet most of us optimize for hours.</p>
+
+            <h2>Deep Work: The Rare and Valuable Skill</h2>
+            <p>Computer science professor Cal Newport defines <strong>deep work</strong> as "professional activities performed in a state of distraction-free concentration that push your cognitive capabilities to their limit. These efforts create new value, improve your skill, and are hard to replicate."</p>
+            <p>Deep work produces disproportionate results. A lawyer spending 4 hours in deep concentration on a brief produces work that 8 hours of distracted, meeting-interrupted effort cannot match. Yet most knowledge workers spend less than 4 hours per week in genuine deep work.</p>
+            <ul>
+                <li>Schedule 2-4 hour deep work blocks daily</li>
+                <li>Eliminate all distractions during these blocks — phone off, notifications silenced, door closed</li>
+                <li>Treat these blocks as sacred appointments you cannot miss</li>
+                <li>Start with 60 minutes and build your capacity over weeks</li>
+            </ul>
+
+            <h2>Time Blocking: The Elite Performer's Calendar</h2>
+            <p>Time blocking means scheduling specific activities into specific calendar blocks, rather than working from an open to-do list. Every minute of your day has a job.</p>
+            <p>Bill Gates, Elon Musk, Cal Newport, and most high-performers use time blocking. Studies show it reduces decision fatigue, prevents tasks from expanding to fill available time (Parkinson's Law), and ensures your most important work gets prime time, not leftovers.</p>
+            <p>Implementation: Every Sunday, block next week's calendar. Schedule deep work first (your most important work), then shallow work (email, admin, calls), then personal time (exercise, family, rest). Honor these blocks like client meetings you cannot cancel.</p>
+
+            <h2>The Power of No: Protecting Your Most Valuable Resource</h2>
+            <p>Time is finite. Every yes to something is a no to something else. The most productive people say no to almost everything — not out of selfishness, but out of respect for their commitment to their most important work.</p>
+            <p>Steve Jobs said Apple's success came not from what they made, but from the thousands of things they said no to. Warren Buffett says the difference between successful and very successful people is that very successful people say no to almost everything.</p>
+            <p>Practice: Before accepting any new commitment, ask "does this move me meaningfully toward my most important goals?" If not, the answer is no — and no is a complete sentence.</p>
+
+            <div class="info-box">
+                <h4>⚡ The MIT Method: Most Important Tasks</h4>
+                <p>Each morning, identify your 1-3 Most Important Tasks (MITs) — the things that, if accomplished today, would make today a success. Do these FIRST, before email, before meetings, before anything reactive. Everything else is secondary. This simple practice, used consistently, transforms productivity more than any app or tool.</p>
+            </div>
+
+            <h2>Energy Management: Work With Your Biology</h2>
+            <p>Managing time alone is insufficient — you must also manage energy. Most people have 2-4 hours of peak cognitive performance per day. Scheduling difficult work during low-energy periods is like trying to run a Formula 1 car on empty — the capability is there, but not the fuel.</p>
+            <ul>
+                <li><strong>Identify your peak hours:</strong> Morning person? Do deep work 7-10am. Night owl? Maybe 9-11pm is your peak.</li>
+                <li><strong>Protect sleep fiercely:</strong> Sleep deprivation reduces cognitive performance by up to 40%. No productivity system works without adequate sleep.</li>
+                <li><strong>Strategic caffeine:</strong> Delay coffee until 90 minutes after waking (cortisol peaks then). Time caffeine to align with your schedule, not just habit.</li>
+                <li><strong>Exercise:</strong> 30 minutes of aerobic exercise improves focus and creativity for 2-4 hours afterward. Use it strategically.</li>
+                <li><strong>Rest isn't laziness:</strong> Recovery is productive. Schedule genuine breaks. Work in 90-minute ultradian rhythm cycles with 20-minute breaks.</li>
+            </ul>
+
+            <h2>The Weekly Review: Your Productivity Anchor</h2>
+            <p>The weekly review is the practice that ties everything together. Spend 30-60 minutes every Friday afternoon or Sunday morning to:</p>
+            <ul>
+                <li>Review last week: what did you accomplish? What didn't you get to? Why?</li>
+                <li>Clear your inboxes to zero — email, paper, notes</li>
+                <li>Review your goals and projects — what's the next action for each?</li>
+                <li>Schedule next week's time blocks</li>
+                <li>Set your 3 Most Important Tasks for Monday</li>
+            </ul>
+            <p>Productivity is not about doing more. It's about doing what matters most, at your best, consistently. Build the systems, protect your attention, say no to what doesn't matter, and say a deep yes to what does. The results will speak for themselves.</p>
+        `
+    },
+    {
+        id: 10,
+        title: "The Future of Renewable Energy: Solar, Wind, and the Clean Energy Revolution",
+        category: "Science",
+        emoji: "⚡",
+        gradient: "linear-gradient(135deg,#f6d365,#fda085)",
+        date: "December 5, 2024",
+        readTime: "9 min read",
+        views: "3,890",
+        likes: 298,
+        tags: ["Energy", "Science", "Solar", "Wind", "Climate", "Technology"],
+        excerpt: "The renewable energy revolution is happening faster than almost anyone predicted. Solar and wind are now the cheapest electricity sources ever created. Here's the complete picture of where we are and where we're headed.",
+        toc: ["The Energy Transition", "Solar Power's Stunning Rise", "Wind Energy Revolution", "The Battery Storage Breakthrough", "Challenges Remaining", "Emerging Technologies", "The World in 2050"],
+        comments: [
+            { name: "Zubair Malik", avatar: "Z", color: "#f6d365", date: "Dec 6, 2024", text: "The cost curves for solar are genuinely mind-blowing. We're living through one of the greatest energy transitions in human history!" },
+            { name: "Emma Davis", avatar: "E", color: "#fda085", date: "Dec 7, 2024", text: "The grid storage section addresses the main criticism I always hear about renewables. Great to see balanced coverage of both progress and challenges." }
+        ],
+        content: `
+            <p>Something extraordinary is happening in the global energy system. For 150 years, the world ran on fossil fuels — coal, oil, and natural gas — because they were the cheapest, most energy-dense fuels available. That is no longer true. Solar and wind power are now the cheapest sources of new electricity ever created in human history, and they're getting cheaper every year. The energy transition is no longer a question of "if" but "how fast."</p>
+
+            <div class="highlight">"The Stone Age didn't end because we ran out of stones. The Fossil Fuel Age won't end because we run out of fossil fuels — it will end because better alternatives became irresistible." — inspired by Sheikh Zaki Yamani</div>
+
+            <h2>The Energy Transition: A Revolution in Motion</h2>
+            <p>In 2010, renewable energy provided about 3% of global electricity. In 2024, that figure has grown to approximately 30%. In some countries — Denmark, Uruguay, Portugal — renewables now exceed 60-80% of electricity generation regularly. The transformation is happening faster than virtually all projections from a decade ago anticipated.</p>
+            <p>Key statistics that tell the story:</p>
+            <ul>
+                <li>Solar power costs have fallen 89% since 2010</li>
+                <li>Wind power costs have fallen 70% in the same period</li>
+                <li>Global renewable capacity additions hit a record 295 GW in 2022 — and accelerated further in 2023-2024</li>
+                <li>Over 1 billion people now live in regions where new renewable electricity is cheaper than operating existing coal plants</li>
+            </ul>
+
+            <h2>Solar Power's Stunning Rise</h2>
+            <p>Solar photovoltaic (PV) technology is arguably the greatest cost reduction story in the history of energy technology. In 1977
